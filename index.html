@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jubair Jull Karnine — Portfolio</title>
+  
+    <style>
+  :root {
+    --background: #faf9f5;
+    --surface-container-low: #ffffff;
+    --surface-container: #f1efe8;
+    --on-surface: #17181a;
+    --on-surface-variant: #56585c;
+    --outline: #17181a;
+    --outline-variant: #dedad0;
+    --primary-container: #f2b705;
+    --on-primary-container: #17181a;
+    --secondary: #1f4e5f;
+    --font-headline: 'Source Serif 4', serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--on-surface);
+    font-family: var(--font-body);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+  }
+
+  .masthead {
+    border-bottom: 1px solid var(--outline-variant);
+    background: var(--surface-container-low);
+    padding: 1rem 2rem;
+  }
+  .masthead-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .brand-name { font-weight: 700; font-size: 1.25rem; display: block; }
+  .brand-role { font-size: 0.875rem; color: var(--on-surface-variant); }
+  .nav-links a { margin-left: 1.5rem; text-decoration: none; color: var(--on-surface); font-weight: 500; }
+
+  .hero-block, .section-block {
+    max-width: 1180px;
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+  }
+  .hero-title { font-family: var(--font-headline); font-size: 2.75rem; margin-top: 1rem; }
+
+  .dossier-bar {
+    display: flex; justify-content: space-between; border-bottom: 1.5px solid var(--outline);
+    padding-bottom: 0.5rem; font-size: 0.8125rem;
+  }
+  .dossier-pill { background: var(--primary-container); padding: 0.2rem 0.6rem; font-weight: 700; text-transform: uppercase; }
+
+  .stat-callout-grid, .spotlight-grid, .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;
+  }
+  .stat-card, .spotlight-card, .skill-card, .contact-card {
+    background: var(--surface-container-low); border: 1px solid var(--outline-variant); padding: 1.5rem; border-radius: 4px;
+  }
+  .stat-number { font-size: 2.25rem; font-weight: 700; color: var(--secondary); }
+
+  .filter-bar { display: flex; gap: 0.5rem; margin-top: 1rem; }
+  .filter-btn { padding: 0.5rem 1rem; border: 1px solid var(--outline-variant); background: transparent; cursor: pointer; }
+  .filter-btn.active { background: var(--secondary); color: white; border-color: var(--secondary); }
+
+  .timeline-item { border-left: 2px solid var(--secondary); padding-left: 1.5rem; margin-bottom: 2rem; }
+  .timeline-year { font-weight: 700; color: var(--secondary); }
+  .timeline-role { font-family: var(--font-headline); margin: 0.25rem 0; }
+
+  </style>
+</head>
+<body>
+
+  <!-- Paste Section 1 (Masthead & Hero) here -->
+<!-- Masthead Navigation & Profile Header -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <a href="#" class="brand-title">
+      <span class="brand-name">Jubair Jull Karnine</span>
+      <span class="brand-role">EdTech Leader &amp; ICT/IGCSE Coordinator</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#spotlights">Projects</a>
+      <a href="#skills">Skills Matrix</a>
+      <a href="#timeline">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<div class="hero-block">
+  <div class="dossier-bar">
+    <div class="dossier-bar-left">
+      <span class="dossier-pill">Executive Profile</span>
+      <span class="dossier-meta">Dhaka, Bangladesh · 9+ Years Experience</span>
+    </div>
+    <span class="dossier-meta">Cambridge &amp; Pearson Edexcel Frameworks</span>
+  </div>
+  
+  <h1 class="hero-title">Architecting Institutional EdTech &amp; Enterprise IT Infrastructure</h1>
+  <p class="hero-summary prose-width">
+    Educational Technology Leader, Cambridge/Pearson Edexcel IGCSE Coordinator, and Systems Engineer specializing in school-wide cloud migrations, remote learning frameworks, server infrastructure, and custom web applications.
+  </p>
+
+  <div class="stat-callout-grid">
+    <div class="stat-card">
+      <div class="stat-number">40%</div>
+      <div class="stat-label">Operational Efficiency Gain via Cloud Migration</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">100%</div>
+      <div class="stat-label">Academic Continuity During COVID-19 Transition</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">0</div>
+      <div class="stat-label">Discrepancies across British Council Registrations</div>
+    </div>
+  </div>
+</div>
+
+  <!-- Paste Section 2 (Project Spotlights) here -->
+<!-- Project Spotlights Section -->
+<section class="section-block" id="spotlights" aria-labelledby="spotlights-heading">
+  <div class="section-header">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">Project Spotlights</span>
+        <span class="dossier-meta">Operational Architecture &amp; Technical Solutions</span>
+      </div>
+      <span class="dossier-meta">04 Key Initiatives</span>
+    </div>
+    <h2 class="section-title" id="spotlights-heading">Major Technical &amp; EdTech Projects</h2>
+  </div>
+
+  <div class="spotlight-grid">
+    <!-- Project 1 -->
+    <article class="spotlight-card">
+      <span class="spotlight-badge">EdTech Architecture</span>
+      <h3 class="spotlight-title">COVID-19 Digital Classroom &amp; LMS Transition</h3>
+      <p class="spotlight-desc">
+        Architected a full digital learning ecosystem leveraging Google Workspace for Education, enabling 100% online academic continuity across all grades during pandemic lockdown.
+      </p>
+      <div class="tag-group">
+        <span class="tag">Google Workspace</span>
+        <span class="tag">LMS Admin</span>
+        <span class="tag">Teacher Training</span>
+      </div>
+    </article>
+
+    <!-- Project 2 -->
+    <article class="spotlight-card">
+      <span class="spotlight-badge">Web &amp; Database Engineering</span>
+      <h3 class="spotlight-title">Digital Classroom &amp; Library Inventory Systems</h3>
+      <p class="spotlight-desc">
+        Engineered web applications to automate classroom record management, student data tracking, and library cataloging using PHP, MySQL, and HTML/CSS.
+      </p>
+      <div class="tag-group">
+        <span class="tag">PHP</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">Web Apps</span>
+      </div>
+    </article>
+
+    <!-- Project 3 -->
+    <article class="spotlight-card">
+      <span class="spotlight-badge">Hardware Engineering</span>
+      <h3 class="spotlight-title">Microcontroller &amp; Laser Physical Security Systems</h3>
+      <p class="spotlight-desc">
+        Designed and deployed embedded hardware security prototypes incorporating microcontrollers, keypad locks, and laser sensors for real-time perimeter protection.
+      </p>
+      <div class="tag-group">
+        <span class="tag">Microcontrollers</span>
+        <span class="tag">Hardware Security</span>
+        <span class="tag">Laser Sensors</span>
+      </div>
+    </article>
+
+    <!-- Project 4 -->
+    <article class="spotlight-card">
+      <span class="spotlight-badge">Automation &amp; Analytics</span>
+      <h3 class="spotlight-title">Dynamic Attendance &amp; Report Card Automation</h3>
+      <p class="spotlight-desc">
+        Developed automated Google Sheets and script-driven academic reporting workflows, generating multi-subject report cards and tracking 100% student attendance records.
+      </p>
+      <div class="tag-group">
+        <span class="tag">Google Sheets API</span>
+        <span class="tag">AppScript</span>
+        <span class="tag">Data Analytics</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+  <!-- Paste Section 3 (Interactive Skills Matrix) here -->
+<!-- Interactive Skills Matrix Section -->
+<section class="section-block" id="skills" aria-labelledby="skills-heading">
+  <div class="section-header">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">Skills Matrix</span>
+        <span class="dossier-meta">Technical &amp; Administrative Capabilities</span>
+      </div>
+    </div>
+    <h2 class="section-title" id="skills-heading">Core Competencies &amp; Tech Stack</h2>
+  </div>
+
+  <!-- Domain Filter Tabs -->
+  <div class="filter-bar" role="tablist">
+    <button class="filter-btn active" data-domain="all" role="tab">All Skills</button>
+    <button class="filter-btn" data-domain="leadership" role="tab">EdTech &amp; IGCSE</button>
+    <button class="filter-btn" data-domain="infrastructure" role="tab">IT Infrastructure</button>
+    <button class="filter-btn" data-domain="software" role="tab">Software &amp; Web</button>
+  </div>
+
+  <!-- Interactive Skill Cards Grid -->
+  <div class="skills-grid" id="skills-container">
+    <!-- Rendered dynamically by JavaScript -->
+  </div>
+</section>
+
+  <!-- Paste Section 4 (Career Timeline) here -->
+<!-- Career Timeline Section -->
+<section class="section-block" id="timeline" aria-labelledby="timeline-heading">
+  <div class="section-header">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">Career Timeline</span>
+        <span class="dossier-meta">Professional Milestones (2017 – Present)</span>
+      </div>
+    </div>
+    <h2 class="section-title" id="timeline-heading">Work Experience &amp; Institutional Roles</h2>
+  </div>
+
+  <div class="timeline-list">
+    <!-- Role 1 -->
+    <div class="timeline-item">
+      <div class="timeline-year">Dec 2025 – Present</div>
+      <div class="timeline-content">
+        <h3 class="timeline-role">ICT &amp; IGCSE Coordinator</h3>
+        <div class="timeline-org">Kids Tutorial</div>
+        <p class="timeline-desc">
+          Directing Cambridge and Pearson Edexcel ICT/IGCSE curricula, overseeing school IT operations, managing British Council candidate registrations, and training academic staff.
+        </p>
+      </div>
+    </div>
+
+    <!-- Role 2 -->
+    <div class="timeline-item">
+      <div class="timeline-year">Jul 2017 – Jul 2025</div>
+      <div class="timeline-content">
+        <h3 class="timeline-role">Head of IT Department &amp; Senior ICT Teacher</h3>
+        <div class="timeline-org">Seabreeze International School</div>
+        <p class="timeline-desc">
+          Led campus-wide IT operations, managed server &amp; network infrastructure, directed cloud migrations boosting efficiency by 40%, and taught IGCSE Computer Science &amp; ICT.
+        </p>
+      </div>
+    </div>
+
+    <!-- Role 3 -->
+    <div class="timeline-item">
+      <div class="timeline-year">May 2017 – Oct 2017</div>
+      <div class="timeline-content">
+        <h3 class="timeline-role">Web Developer &amp; Database Administrator (Part-Time)</h3>
+        <div class="timeline-org">Amader Deals</div>
+        <p class="timeline-desc">
+          Maintained web application databases, optimized database queries, and implemented PHP backend features for e-commerce operations.
+        </p>
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div class="timeline-item">
+      <div class="timeline-year">2015 – 2019</div>
+      <div class="timeline-content">
+        <h3 class="timeline-role">B.Sc. in Computer Science &amp; Engineering</h3>
+        <div class="timeline-org">North South University</div>
+        <p class="timeline-desc">
+          Graduated with specialization in software engineering, database management systems, networking, and hardware hardware design.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+  <!-- Paste Section 5 (Governance & Contact) here -->
+<!-- Section 5: Governance & Contact -->
+<section class="section-block" id="contact" aria-labelledby="contact-heading">
+  <div class="section-header">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">Contact &amp; Engagement</span>
+        <span class="dossier-meta">Direct Inquiries</span>
+      </div>
+      <span class="dossier-meta">Dhaka, Bangladesh</span>
+    </div>
+    <h2 class="section-title" id="contact-heading">Connect &amp; Collaborate</h2>
+  </div>
+
+  <div class="contact-card">
+    <p class="contact-lead">
+      Open to institutional EdTech consulting, international school leadership opportunities, and IT infrastructure advisory roles.
+    </p>
+    <div class="contact-details">
+      <div><strong>Email:</strong> <a href="mailto:jubair.karnine007@gmail.com">jubair.karnine007@gmail.com</a></div>
+      <div><strong>Phone:</strong> <a href="tel:+8801947505709">+8801947505709</a></div>
+      <div><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/jubair-karnine" target="_blank" rel="noopener noreferrer">linkedin.com/in/jubair-karnine</a></div>
+      <div><strong>Location:</strong> Dhaka, Bangladesh</div>
+      <div><strong>Languages:</strong> English (Professional Working Proficiency), Bengali (Native)</div>
+    </div>
+  </div>
+</section>
+  <!-- Paste Section 6 (JavaScript Interactivity inside <script> tags) here -->
+ 
+   <script>
+  // Skills Data Array
+  const SKILLS_DATA = [
+    { name: 'Cambridge & Pearson Edexcel Coordination', domain: 'leadership', level: 'Expert' },
+    { name: 'British Council Exam Registration', domain: 'leadership', level: 'Expert' },
+    { name: 'Google Workspace for Education Admin', domain: 'infrastructure', level: 'Advanced' },
+    { name: 'Campus Cloud Migration & Deployment', domain: 'infrastructure', level: 'Advanced' },
+    { name: 'Server & Network Administration', domain: 'infrastructure', level: 'Advanced' },
+    { name: 'PHP & MySQL Database Engineering', domain: 'software', level: 'Proficient' },
+    { name: 'Python & Computational Thinking', domain: 'software', level: 'Proficient' },
+    { name: 'Hardware & Microcontroller Security', domain: 'software', level: 'Intermediate' }
+  ];
+
+  // Render Skills
+  function renderSkills(domain = 'all') {
+    const container = document.getElementById('skills-container');
+    if (!container) return;
+
+    const filtered = domain === 'all' 
+      ? SKILLS_DATA 
+      : SKILLS_DATA.filter(s => s.domain === domain);
+
+    container.innerHTML = filtered.map(skill => `
+      <div class="skill-card">
+        <span class="skill-name">${skill.name}</span>
+        <span class="skill-level">${skill.level}</span>
+      </div>
+    `).join('');
+  }
+
+  // Filter Event Listeners
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      renderSkills(e.target.dataset.domain);
+    });
+  });
+
+  // Initialize
+  renderSkills('all');
+
+  </script>
+
+</body>
+</html>
