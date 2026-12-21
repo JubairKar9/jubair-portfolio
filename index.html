@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="narrative">
   <meta name="design-style" content="aurora">
-  <title>Jubair Jull Karnine — Educational Technology Leader, IGCSE Coordinator &amp; Web Engineer</title>
+  <title>Jubair Jull Karnine — Educational Technology Leader &amp; ICT/IGCSE Coordinator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
   <style>
@@ -55,11 +57,9 @@
       --sage-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
       --cyan-tint: color-mix(in srgb, var(--primary) 13%, transparent);
 
-      /* 2. Tech grid & node accents adapted strictly from Aurora tokens */
+      /* 2. Tech-theme grid & node tokens derived from Aurora palette */
       --grid-line: color-mix(in srgb, var(--outline-variant) 42%, transparent);
-      --circuit-trace: color-mix(in srgb, var(--primary) 24%, transparent);
-      --circuit-glow: 0 0 18px color-mix(in srgb, var(--primary) 22%, transparent);
-      --laser-glow: 0 0 14px color-mix(in srgb, var(--error) 45%, transparent);
+      --circuit-glow: 0 0 18px color-mix(in srgb, var(--primary) 24%, transparent);
       --amber-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
       --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
       --sage-border: color-mix(in srgb, var(--tertiary) 35%, transparent);
@@ -69,7 +69,7 @@
 
       /* 3. Shared Foundation Tokens */
       --positive: var(--tertiary);
-      --warning: #e8b954;
+      --warning: var(--data-3);
       --focus: var(--primary);
 
       /* Narrative Type Scale */
@@ -96,7 +96,6 @@
       --dur-long: 420ms;
     }
 
-    /* Base reset */
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
       overflow-x: clip;
@@ -116,7 +115,6 @@
       position: relative;
     }
 
-    /* Subtle dark-tech background grid & circuit nodes */
     .tech-backdrop {
       position: fixed;
       inset: 0;
@@ -137,7 +135,7 @@
       height: 100%;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.45;
+      opacity: 0.4;
     }
 
     .page-shell {
@@ -152,13 +150,11 @@
 
     .page-shell * { min-width: 0; }
 
-    /* Focus rings */
     :focus-visible {
       outline: 2px solid var(--focus);
       outline-offset: 2px;
     }
 
-    /* Typography helpers */
     h1, h2, h3, h4 {
       font-family: var(--font-headline);
       letter-spacing: var(--heading-tracking);
@@ -190,6 +186,15 @@
       max-width: 65ch;
     }
 
+    code {
+      font-family: var(--font-label);
+      font-size: 0.9em;
+      color: var(--primary);
+      background: var(--surface-container-high);
+      padding: 0.1em 0.35em;
+      border-radius: var(--space-xs);
+    }
+
     .data-label {
       font-family: var(--font-label);
       font-size: var(--label-size);
@@ -204,7 +209,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Top Header & Navigation */
+    /* Header Navigation & Executive Profile */
     .site-header {
       display: grid;
       gap: var(--space-2xl);
@@ -362,7 +367,7 @@
       text-transform: uppercase;
     }
 
-    /* Panels & Aurora Treatments */
+    /* Aurora Panels & Treatments */
     .panel {
       background: var(--panel-gradient);
       border: var(--hairline);
@@ -440,7 +445,7 @@
       border-color: var(--error-border);
     }
 
-    /* Section framing */
+    /* Sections */
     .section-block {
       display: grid;
       gap: var(--space-xl);
@@ -521,7 +526,7 @@
       padding: var(--space-xs) var(--space-sm);
     }
 
-    /* Interactive Circuit Simulator */
+    /* Interactive Lab Panels */
     .interactive-lab {
       background: var(--background);
       border: var(--hairline);
@@ -602,7 +607,6 @@
       gap: var(--space-xs);
     }
 
-    /* Web Apps Architecture Preview */
     .schema-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
@@ -824,25 +828,16 @@
       color: var(--on-surface-variant);
     }
 
-    .field-input, .field-select, .field-textarea {
+    .field-select {
       font-family: var(--font-body);
       font-size: 0.95rem;
       color: var(--on-surface);
       background: var(--background);
       border: var(--hairline-strong);
       border-radius: var(--rounded);
-      padding: 0.65rem var(--space-md);
+      padding: 0.65rem 2.25rem 0.65rem var(--space-md);
       min-height: 44px;
       width: 100%;
-    }
-
-    .field-select {
-      padding-right: 2.25rem;
-    }
-
-    .field-textarea {
-      min-height: 110px;
-      resize: vertical;
     }
 
     /* Tables */
@@ -915,67 +910,85 @@
       gap: var(--space-md);
     }
 
-    /* Contact Section */
-    .contact-grid {
+    /* Ways to Connect Section (No forms, no copy buttons) */
+    .connect-panel {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
       display: grid;
-      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
       gap: var(--space-xl);
-      align-items: start;
     }
 
-    .contact-item {
+    .connect-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .connect-card {
       background: var(--background);
-      border: var(--hairline);
-      border-radius: var(--rounded);
-      padding: var(--space-md);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      text-decoration: none;
+      color: var(--on-surface);
+      min-height: 44px;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .connect-card:hover {
+      background: var(--surface-container-high);
+      box-shadow: var(--circuit-glow);
+      transform: translateY(-2px);
+    }
+
+    .connect-card-head {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: var(--space-sm);
     }
 
-    .contact-value {
-      font-family: var(--font-label);
-      font-size: 0.95rem;
-      color: var(--on-surface);
-      word-break: break-word;
+    /*.connect-icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--primary);
+      border: 1px solid var(--cyan-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }*/
+
+    .connect-cta-label {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--primary);
     }
 
-    .inline-feedback {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      color: var(--tertiary);
-      min-height: 1.4em;
-    }
-
-    /* Project inquiry form */
-    .inquiry-form { display: grid; gap: var(--space-lg); }
-    .inquiry-form .field-group { min-width: 0; }
-    .inquiry-form .field-input:focus,
-    .inquiry-form .field-select:focus,
-    .inquiry-form .field-textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--cyan-tint);
-    }
-    .inquiry-intro { max-width: 62ch; }
-    .inquiry-note { font-size: 0.85rem; color: var(--on-surface-variant); }
-    .inquiry-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); }
-    .inquiry-preview {
-      display: none;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
+    .connect-handle {
       font-family: var(--font-label);
       font-size: var(--label-size);
       color: var(--on-surface-variant);
+      word-break: break-word;
     }
-    .honeypot-field {
-      position: absolute !important;
-      left: -10000px !important;
-      width: 1px !important;
-      height: 1px !important;
-      overflow: hidden !important;
+
+    .connect-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
     }
 
     /* Footer */
@@ -986,18 +999,30 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: start;
+      align-items: center;
       gap: var(--space-lg);
     }
 
-    .footer-sources {
+    .footer-brand {
       display: grid;
       gap: var(--space-xs);
-      max-width: 72ch;
     }
 
-    .footer-sources p {
-      font-size: 0.875rem;
+    .footer-prompt {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
     }
 
     /* Scroll reveal */
@@ -1013,15 +1038,13 @@
       transform: translateY(0);
     }
 
-    /* Mobile & Tablet Breakpoints */
     @media (max-width: 900px) {
       .hero-grid,
       .spotlight-card,
       .spotlight-card.is-reverse,
       .skills-layout,
       .timeline-layout,
-      .report-layout,
-      .contact-grid {
+      .report-layout {
         grid-template-columns: 1fr;
       }
 
@@ -1043,7 +1066,8 @@
       .spotlight-card,
       .systems-shell,
       .skill-inspector,
-      .timeline-detail {
+      .timeline-detail,
+      .connect-panel {
         padding: var(--space-lg);
       }
     }
@@ -1059,43 +1083,27 @@
 </head>
 <body id="top">
   <div class="tech-backdrop" aria-hidden="true"></div>
-  <svg class="tech-circuit-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <g fill="none" stroke="var(--circuit-trace)" stroke-width="1">
-      <path d="M 60 120 H 280 L 330 170 H 540" />
-      <path d="M 1380 180 H 1120 L 1070 230 H 890" />
-      <path d="M 90 680 H 310 L 360 630 H 610" />
-      <path d="M 1350 740 H 1040 L 990 690 H 780" />
-      <path d="M 280 120 V 40" />
-      <path d="M 1120 180 V 80" />
-    </g>
-    <g fill="var(--primary)" opacity="0.32">
-      <circle cx="60" cy="120" r="3" />
-      <circle cx="540" cy="170" r="3" />
-      <circle cx="1380" cy="180" r="3" />
-      <circle cx="890" cy="230" r="3" />
-      <circle cx="310" cy="680" r="3" />
-      <circle cx="990" cy="690" r="3" />
-    </g>
-    <g fill="var(--tertiary)" opacity="0.32">
-      <circle cx="330" cy="170" r="2.5" />
-      <circle cx="1070" cy="230" r="2.5" />
-      <circle cx="610" cy="630" r="2.5" />
-      <circle cx="780" cy="690" r="2.5" />
-    </g>
+  <svg class="tech-circuit-svg" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M 0 140 H 220 L 260 180 H 520" fill="none" stroke="var(--outline-variant)" stroke-width="1" />
+    <circle cx="520" cy="180" r="3" fill="var(--primary)" opacity="0.45" />
+    <path d="M 1440 240 H 1180 L 1140 280 H 920" fill="none" stroke="var(--outline-variant)" stroke-width="1" />
+    <circle cx="920" cy="280" r="3" fill="var(--tertiary)" opacity="0.45" />
+    <path d="M 80 760 H 320 L 360 720 H 610" fill="none" stroke="var(--outline-variant)" stroke-width="1" />
+    <circle cx="610" cy="720" r="3" fill="var(--primary)" opacity="0.35" />
   </svg>
 
-  <div class="page-shell">
-    <!-- Header & Hero -->
-    <header class="site-header" id="about">
-      <nav class="top-nav" aria-label="Primary Portfolio Navigation">
+  <main class="page-shell">
+    <!-- Header Navigation & Executive Profile -->
+    <header class="site-header" id="profile">
+      <nav class="top-nav" aria-label="Primary navigation">
         <a class="nav-identity" href="#top">Jubair Jull Karnine</a>
         <div class="nav-links">
-          <a class="nav-link" href="#about">About</a>
+          <a class="nav-link" href="#profile">Executive Profile</a>
           <a class="nav-link" href="#spotlights">Project Spotlights</a>
-          <a class="nav-link" href="#skills">Interactive Skills</a>
+          <a class="nav-link" href="#skills">Skills Matrix</a>
           <a class="nav-link" href="#timeline">Career Timeline</a>
           <a class="nav-link" href="#edtech-systems">EdTech Systems</a>
-          <a class="nav-link" href="#start-project">Start a Project</a>
+          <a class="nav-link" href="#ways-to-connect">Ways to Connect</a>
         </div>
       </nav>
 
@@ -1106,7 +1114,7 @@
             Educational Technology Leader · ICT &amp; IGCSE Coordinator · Web Engineer
           </div>
           <p class="hero-summary">
-            Over 9 years directing academic technology programs, British Council examination logistics, and campus-wide IT infrastructure in Dhaka, Bangladesh. Holds a B.Sc. in Computer Science &amp; Engineering (North South University, 2019), pairing Pearson Edexcel (4IT1 ICT, 4CP0 Computer Science) and Cambridge IGCSE coordination with full-stack PHP/MySQL/Python engineering and microcontroller security prototyping.
+            Over 9 years directing academic technology programmes, British Council examination logistics, and campus-wide IT infrastructure in Dhaka, Bangladesh. Holds a B.Sc. in Computer Science &amp; Engineering (North South University, 2019), pairing Pearson Edexcel (4IT1 ICT, 4CP0 Computer Science) and Cambridge IGCSE coordination with full-stack PHP/MySQL/Python engineering and microcontroller security prototyping.
           </p>
           <div class="hero-meta-strip">
             <div class="meta-pair">
@@ -1131,14 +1139,14 @@
               <i data-lucide="table-2" width="18" height="18" aria-hidden="true"></i>
               Inspect Live EdTech Systems
             </a>
-            <a class="btn btn-primary" href="#start-project">
-              <i data-lucide="send" width="18" height="18" aria-hidden="true"></i>
-              Start a Project With Me
+            <a class="btn btn-secondary" href="#ways-to-connect">
+              <i data-lucide="message-square" width="18" height="18" aria-hidden="true"></i>
+              Ways to Connect
             </a>
           </div>
         </div>
 
-        <div class="hero-metrics" aria-label="Career impact metrics">
+        <div class="hero-metrics" aria-label="Executive career impact metrics">
           <div class="metric-tile">
             <span class="data-label">Experience</span>
             <span class="metric-value">9+ Years</span>
@@ -1167,214 +1175,43 @@
     <section class="section-block" id="spotlights">
       <div class="section-header">
         <span class="data-label">Project Spotlights</span>
-        <h2>Engineering Across Hardware Sensors, Web Databases, and School Automation</h2>
+        <h2>Engineering Across Cloud LMS Transitions, Web Databases, Hardware Sensors, and School Automation</h2>
         <p>
-          Four flagship engineering and infrastructure initiatives bridging physical security hardware, custom PHP/MySQL educational applications, automated Google Workspace academic trackers, and cloud-resilient campus networks.
+          Four flagship engineering and infrastructure initiatives spanning emergency remote pedagogy, custom PHP/MySQL educational applications, embedded laser security systems, and automated Google Workspace academic engines.
         </p>
       </div>
 
       <div class="spotlights-grid">
-        <!-- Spotlight 1: Microcontroller & Laser Security -->
+        <!-- Spotlight 1: COVID-19 LMS Transition & Campus Cloud Migration -->
         <article class="spotlight-card reveal">
           <div class="spotlight-narrative">
-            <span class="spotlight-index">Spotlight 01 · Hardware Engineering</span>
-            <h3>Microcontroller &amp; Laser Physical Security Systems</h3>
+            <span class="spotlight-index">Spotlight 01 · Cloud &amp; LMS Transition</span>
+            <h3>COVID-19 LMS Transition &amp; Campus Cloud Migration</h3>
             <p>
-              Designed and prototyped optical perimeter security hardware combining focused laser emitters, photo-resistive/photodiode receiver stages, and microcontroller interrupt logic for campus facility access alerts.
+              Spearheaded the institutional transformation of Seabreeze International School’s academic records and emergency remote learning framework as Head of IT Department (2020–2025).
             </p>
             <ul class="spotlight-bullets">
-              <li><strong>Optical Tripwire Sensing:</strong> Continuous laser beam alignment across entry corridors with analog-to-digital threshold calibration to prevent ambient light false positives.</li>
-              <li><strong>Microcontroller Alert Logic:</strong> Real-time GPIO polling and interrupt handling triggering audible buzzers, status LEDs, and serial access-event logging.</li>
-              <li><strong>Access Audit Integration:</strong> Aligned with institutional security auditing and access supervision protocols established during IT department leadership.</li>
+              <li><strong>COVID-19 Continuity Rollout:</strong> Architected campus-wide Google Classroom and Zoom teaching environments, training <strong>20+ faculty members</strong> to achieve <strong>100% academic continuity</strong> with zero instructional downtime.</li>
+              <li><strong>School-Wide Cloud Migration:</strong> Consolidated fragmented administrative and student academic files into a centralised, access-controlled cloud repository, cutting document retrieval latency and raising operational efficiency by <strong>40%</strong>.</li>
+              <li><strong>Campus Lab &amp; Server Resilience:</strong> Administered multi-device computer laboratories, LAN topology, user access control lists (ACLs), and hardware lifecycle maintenance sustaining <strong>99.8% uptime</strong> across 80+ students.</li>
             </ul>
             <div class="tag-row">
-              <span class="tech-tag">Microcontrollers</span>
-              <span class="tech-tag">Laser Diode &amp; LDR</span>
-              <span class="tech-tag">C / Embedded Logic</span>
-              <span class="tech-tag">Access Alert Hardware</span>
+              <span class="tech-tag">Google Classroom LMS</span>
+              <span class="tech-tag">Zoom Administration</span>
+              <span class="tech-tag">Cloud Migration</span>
+              <span class="tech-tag">Server &amp; ACL Security</span>
             </div>
           </div>
 
           <div class="interactive-lab">
             <div class="lab-toolbar">
-              <span class="data-label">Interactive Sensor State Simulator</span>
-              <div class="seg-group" role="group" aria-label="Laser security state">
-                <button type="button" class="seg-btn is-active" id="btn-laser-armed" onclick="setLaserState('armed')">Armed</button>
-                <button type="button" class="seg-btn" id="btn-laser-breach" onclick="setLaserState('breach')">Beam Broken</button>
-                <button type="button" class="seg-btn" id="btn-laser-bypass" onclick="setLaserState('bypass')">Authorized</button>
+              <span class="data-label">Operational Architecture Inspector</span>
+              <div class="seg-group" role="group" aria-label="LMS and cloud infrastructure layers">
+                <button type="button" class="seg-btn is-active" id="btn-lms-continuity" onclick="setLmsLayer('continuity')">LMS Rollout</button>
+                <button type="button" class="seg-btn" id="btn-lms-cloud" onclick="setLmsLayer('cloud')">Cloud Migration</button>
+                <button type="button" class="seg-btn" id="btn-lms-acl" onclick="setLmsLayer('acl')">Server &amp; ACLs</button>
               </div>
             </div>
-            <div class="circuit-stage">
-              <svg viewBox="0 0 640 220" role="img" aria-label="Microcontroller and laser security signal schematic">
-                <defs>
-                  <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)" />
-                  </marker>
-                </defs>
-                <!-- Laser Emitter -->
-                <rect x="20" y="34" width="118" height="62" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
-                <text x="79" y="59" text-anchor="middle" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">LASER DIODE</text>
-                <text x="79" y="77" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="10">5V TX Emitter</text>
-
-                <!-- Laser Beam Path -->
-                <line id="svg-laser-beam-1" x1="138" y1="65" x2="210" y2="65" stroke="var(--error)" stroke-width="2.5" stroke-dasharray="6 3" />
-                <line id="svg-laser-beam-2" x1="210" y1="65" x2="275" y2="65" stroke="var(--error)" stroke-width="2.5" stroke-dasharray="6 3" />
-                <rect id="svg-obstacle" x="196" y="42" width="24" height="46" rx="3" fill="var(--error-tint)" stroke="var(--error)" stroke-width="1.5" opacity="0" />
-                <text id="svg-obstacle-txt" x="208" y="30" text-anchor="middle" fill="var(--error)" font-family="Geist Mono, monospace" font-size="10" opacity="0">OBSTRUCTION</text>
-
-                <!-- Receiver LDR -->
-                <rect x="275" y="34" width="118" height="62" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
-                <text x="334" y="59" text-anchor="middle" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">LDR SENSOR</text>
-                <text id="svg-ldr-reading" x="334" y="77" text-anchor="middle" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="10">ADC: 920 (LOCK)</text>
-
-                <!-- Signal to MCU -->
-                <path d="M 334 96 V 136" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#arrow-cyan)" />
-
-                <!-- Microcontroller -->
-                <rect id="svg-mcu-box" x="242" y="138" width="184" height="64" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" />
-                <text x="334" y="164" text-anchor="middle" fill="var(--on-primary-container)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">MICROCONTROLLER</text>
-                <text id="svg-mcu-state" x="334" y="184" text-anchor="middle" fill="var(--primary)" font-family="Geist Mono, monospace" font-size="10">STATE: MONITORING</text>
-
-                <!-- Output Alert Stage -->
-                <path d="M 426 170 H 482" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#arrow-cyan)" />
-                <rect id="svg-alert-box" x="486" y="138" width="134" height="64" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
-                <text x="553" y="164" text-anchor="middle" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">ALERT RELAY</text>
-                <text id="svg-alert-txt" x="553" y="184" text-anchor="middle" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="10">BUZZER: IDLE</text>
-              </svg>
-            </div>
-            <div class="serial-readout" id="laser-serial-log" aria-live="polite">
-              <span class="data-label">Serial Event Monitor</span>
-              <span>[08:00:01] TX_LASER=HIGH · ADC_LDR=920 · THRESHOLD=500 · STATUS=SECURE_LOCKED</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Spotlight 2: Web-Based Educational & Admin Apps -->
-        <article class="spotlight-card is-reverse reveal">
-          <div class="interactive-lab">
-            <div class="lab-toolbar">
-              <span class="data-label">Application Architecture Inspector</span>
-              <div class="seg-group" role="group" aria-label="Web application modules">
-                <button type="button" class="seg-btn is-active" id="btn-app-classroom" onclick="setWebApp('classroom')">Digital Classroom</button>
-                <button type="button" class="seg-btn" id="btn-app-library" onclick="setWebApp('library')">Library Inventory</button>
-                <button type="button" class="seg-btn" id="btn-app-commerce" onclick="setWebApp('commerce')">Amader Deals</button>
-              </div>
-            </div>
-            <div id="webapp-inspector-body" class="schema-grid" aria-live="polite"></div>
-            <div class="well" id="webapp-workflow-note"></div>
-          </div>
-
-          <div class="spotlight-narrative">
-            <span class="spotlight-index">Spotlight 02 · Full-Stack Web &amp; Database Engineering</span>
-            <h3>Web-Based Educational &amp; Administrative Applications</h3>
-            <p>
-              Built custom database-driven web systems using PHP, MySQL, HTML/CSS, and Python to modernize academic administration, digital classroom workflows, and commercial inventory operations.
-            </p>
-            <ul class="spotlight-bullets">
-              <li><strong>Digital Classroom Management:</strong> Role-based portal structures for student rosters, coursework assignment distribution, submission tracking, and formative rubric logging.</li>
-              <li><strong>Library Inventory Management:</strong> Relational MySQL catalog tracking book holdings, borrower checkouts, due-date status, and fast indexed search queries.</li>
-              <li><strong>Production E-Commerce Optimization:</strong> Part-time Web Developer &amp; DBA at Amader Deals (2021), optimizing MySQL queries and maintaining responsive PHP/HTML/Python storefronts.</li>
-            </ul>
-            <div class="tag-row">
-              <span class="tech-tag">PHP</span>
-              <span class="tech-tag">MySQL</span>
-              <span class="tech-tag">Python</span>
-              <span class="tech-tag">HTML &amp; CSS</span>
-              <span class="tech-tag">Relational Schemas</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Spotlight 3: Automated Google Workspace & Sheets Systems -->
-        <article class="spotlight-card reveal">
-          <div class="spotlight-narrative">
-            <span class="spotlight-index">Spotlight 03 · Academic Data Automation</span>
-            <h3>Automated Google Workspace &amp; Sheets Academic Systems</h3>
-            <p>
-              Engineered interconnected spreadsheet automation engines powering live IGCSE coordination, semester report cards, and daily attendance governance across student cohorts.
-            </p>
-            <ul class="spotlight-bullets">
-              <li><strong>Dynamic Report Card Generator:</strong> Automated Paper 1/Paper 2 mark aggregation, Edexcel 9-point grading (<code>A*/9</code> to <code>U</code>), class rank calculation, and teacher remarks for Class VIII (8 Electron, 2026).</li>
-              <li><strong>Student Attendance Executive Dashboard:</strong> Daily <code>P / A / N/C</code> log feeding individual lookup cards, monthly summaries, and 113-working-day semester rates across 11 active students.</li>
-              <li><strong>Syllabus &amp; Teaching Plan Auto-Checker:</strong> Cross-tab reconciliation comparing Teaching Plan allocations against Daily Teaching Plans across 4 semesters for 4CP0 Computer Science and 4IT1 ICT.</li>
-            </ul>
-            <div class="tag-row">
-              <span class="tech-tag">Google Workspace</span>
-              <span class="tech-tag">Cross-Tab Formulas</span>
-              <span class="tech-tag">Edexcel 4CP0 &amp; 4IT1</span>
-              <span class="tech-tag">Assessment Analytics</span>
-            </div>
-            <div>
-              <a class="btn btn-secondary btn-compact" href="#edtech-systems">
-                <i data-lucide="arrow-down-right" width="16" height="16" aria-hidden="true"></i>
-                Launch Live Systems Explorer Below
-              </a>
-            </div>
-          </div>
-
-          <div class="interactive-lab">
-            <span class="data-label">Interconnected Workbook Data Pipeline</span>
-            <div class="circuit-stage">
-              <svg viewBox="0 0 620 235" role="img" aria-label="Automated Google Sheets pipeline connecting Daily Teaching Plan, Report Cards, and Attendance">
-                <defs>
-                  <marker id="arrow-sage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--tertiary)" />
-                  </marker>
-                </defs>
-                <!-- Source Nodes -->
-                <rect x="16" y="20" width="175" height="54" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
-                <text x="103" y="43" text-anchor="middle" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">DAILY TEACHING PLAN</text>
-                <text x="103" y="61" text-anchor="middle" fill="var(--primary)" font-family="Geist Mono, monospace" font-size="10">4CP0 (37) · 4IT1 (40)</text>
-
-                <rect x="16" y="92" width="175" height="54" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
-                <text x="103" y="115" text-anchor="middle" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">SUBJECT PAPER MARKS</text>
-                <text x="103" y="133" text-anchor="middle" fill="var(--primary)" font-family="Geist Mono, monospace" font-size="10">8 Subjects · P1 + P2</text>
-
-                <rect x="16" y="164" width="175" height="54" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
-                <text x="103" y="187" text-anchor="middle" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">MONTHLY DAILY LOG</text>
-                <text x="103" y="205" text-anchor="middle" fill="var(--primary)" font-family="Geist Mono, monospace" font-size="10">113 Working Days</text>
-
-                <!-- Connectors -->
-                <path d="M 191 47 H 248" stroke="var(--tertiary)" stroke-width="1.5" marker-end="url(#arrow-sage)" />
-                <path d="M 191 119 H 248" stroke="var(--tertiary)" stroke-width="1.5" marker-end="url(#arrow-sage)" />
-                <path d="M 191 191 H 248" stroke="var(--tertiary)" stroke-width="1.5" marker-end="url(#arrow-sage)" />
-
-                <!-- Validation & Formula Engine -->
-                <rect x="252" y="34" width="144" height="170" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" />
-                <text x="324" y="64" text-anchor="middle" fill="var(--on-primary-container)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">AUTO-CHECK &amp;</text>
-                <text x="324" y="80" text-anchor="middle" fill="var(--on-primary-container)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">GRADING ENGINE</text>
-                <line x1="270" y1="96" x2="378" y2="96" stroke="var(--outline)" stroke-width="1" />
-                <text x="324" y="118" text-anchor="middle" fill="var(--primary)" font-family="Geist Mono, monospace" font-size="10">TP vs Daily Match</text>
-                <text x="324" y="140" text-anchor="middle" fill="var(--primary)" font-family="Geist Mono, monospace" font-size="10">A*/9 to U Scale</text>
-                <text x="324" y="162" text-anchor="middle" fill="var(--primary)" font-family="Geist Mono, monospace" font-size="10">Cohort Rank Sort</text>
-                <text x="324" y="184" text-anchor="middle" fill="var(--primary)" font-family="Geist Mono, monospace" font-size="10">Attendance % Sync</text>
-
-                <!-- Connectors out -->
-                <path d="M 396 64 H 442" stroke="var(--tertiary)" stroke-width="1.5" marker-end="url(#arrow-sage)" />
-                <path d="M 396 119 H 442" stroke="var(--tertiary)" stroke-width="1.5" marker-end="url(#arrow-sage)" />
-                <path d="M 396 174 H 442" stroke="var(--tertiary)" stroke-width="1.5" marker-end="url(#arrow-sage)" />
-
-                <!-- Output Views -->
-                <rect x="446" y="34" width="158" height="48" rx="6" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="1.2" />
-                <text x="525" y="55" text-anchor="middle" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="10" font-weight="600">PACING TRACKER</text>
-                <text x="525" y="71" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="10">7 Auto-Check Rules</text>
-
-                <rect x="446" y="95" width="158" height="48" rx="6" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="1.2" />
-                <text x="525" y="116" text-anchor="middle" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="10" font-weight="600">REPORT CARD PDF</text>
-                <text x="525" y="132" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="10">11 Student Profiles</text>
-
-                <rect x="446" y="156" width="158" height="48" rx="6" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="1.2" />
-                <text x="525" y="177" text-anchor="middle" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="10" font-weight="600">EXEC DASHBOARD</text>
-                <text x="525" y="193" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="10">Monthly &amp; Term KPIs</text>
-              </svg>
-            </div>
-          </div>
-        </article>
-
-        <!-- Spotlight 4: Campus Cloud Migration & Remote Learning Architecture -->
-        <article class="spotlight-card is-reverse reveal">
-          <div class="interactive-lab">
-            <span class="data-label">Measured Operational Outcomes (Seabreeze International School)</span>
             <div class="kpi-strip">
               <div class="well">
                 <span class="data-label">Efficiency Gain</span>
@@ -1397,30 +1234,192 @@
                 <span class="metric-delta">80+ student environment</span>
               </div>
             </div>
-            <div class="well">
-              <span class="data-label">Governance &amp; Security Controls</span>
-              <p>
-                Transitioned on-premise student and administrative files into an access-controlled cloud repository while maintaining on-premise server preventive maintenance, ACL enforcement, and digital safety compliance.
-              </p>
+            <div class="well" id="lms-layer-detail" aria-live="polite"></div>
+          </div>
+        </article>
+
+        <!-- Spotlight 2: PHP & MySQL Web Applications -->
+        <article class="spotlight-card is-reverse reveal">
+          <div class="interactive-lab">
+            <div class="lab-toolbar">
+              <span class="data-label">Application Architecture Inspector</span>
+              <div class="seg-group" role="group" aria-label="Web application modules">
+                <button type="button" class="seg-btn is-active" id="btn-app-classroom" onclick="setWebApp('classroom')">Digital Classroom</button>
+                <button type="button" class="seg-btn" id="btn-app-library" onclick="setWebApp('library')">Library Inventory</button>
+                <button type="button" class="seg-btn" id="btn-app-commerce" onclick="setWebApp('commerce')">Amader Deals</button>
+              </div>
+            </div>
+            <div id="webapp-inspector-body" class="schema-grid" aria-live="polite"></div>
+            <div class="well" id="webapp-workflow-note"></div>
+          </div>
+
+          <div class="spotlight-narrative">
+            <span class="spotlight-index">Spotlight 02 · Full-Stack Web &amp; Database Engineering</span>
+            <h3>PHP &amp; MySQL Web Applications</h3>
+            <p>
+              Built custom database-driven web applications using PHP, MySQL, HTML/CSS, and Python to modernise academic administration, digital classroom workflows, and commercial e-commerce operations.
+            </p>
+            <ul class="spotlight-bullets">
+              <li><strong>Digital Classroom Management:</strong> Role-based portal structures for student rosters, coursework assignment distribution, submission tracking, and formative rubric logging.</li>
+              <li><strong>Library Inventory Management:</strong> Relational MySQL catalogue tracking book holdings, borrower checkouts, due-date status, and indexed search queries.</li>
+              <li><strong>Production E-Commerce Optimisation:</strong> Part-time Web Developer &amp; DBA at Amader Deals (2021), optimising MySQL queries and maintaining responsive PHP/HTML/Python storefronts.</li>
+            </ul>
+            <div class="tag-row">
+              <span class="tech-tag">PHP</span>
+              <span class="tech-tag">MySQL</span>
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">HTML &amp; CSS</span>
+              <span class="tech-tag">Relational Schemas</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Spotlight 3: Embedded Hardware Security Systems -->
+        <article class="spotlight-card reveal">
+          <div class="spotlight-narrative">
+            <span class="spotlight-index">Spotlight 03 · Embedded Hardware Engineering</span>
+            <h3>Embedded Hardware Security Systems</h3>
+            <p>
+              Designed and prototyped optical perimeter security hardware combining focused laser emitters, photo-resistive/photodiode receiver stages, and microcontroller interrupt logic for campus facility access alerts.
+            </p>
+            <ul class="spotlight-bullets">
+              <li><strong>Optical Tripwire Sensing:</strong> Continuous laser beam alignment across entry corridors with analogue-to-digital threshold calibration to prevent ambient light false positives.</li>
+              <li><strong>Microcontroller Alert Logic:</strong> Real-time GPIO polling and interrupt handling triggering audible buzzers, status LEDs, and serial access-event logging.</li>
+              <li><strong>Access Audit Integration:</strong> Aligned with institutional security auditing and student supervision protocols established during IT department leadership.</li>
+            </ul>
+            <div class="tag-row">
+              <span class="tech-tag">Microcontrollers</span>
+              <span class="tech-tag">Laser Diode &amp; LDR</span>
+              <span class="tech-tag">C / Embedded Logic</span>
+              <span class="tech-tag">Access Alert Hardware</span>
+            </div>
+          </div>
+
+          <div class="interactive-lab">
+            <div class="lab-toolbar">
+              <span class="data-label">Interactive Sensor State Simulator</span>
+              <div class="seg-group" role="group" aria-label="Laser security state">
+                <button type="button" class="seg-btn is-active" id="btn-laser-armed" onclick="setLaserState('armed')">Armed</button>
+                <button type="button" class="seg-btn" id="btn-laser-breach" onclick="setLaserState('breach')">Beam Broken</button>
+                <button type="button" class="seg-btn" id="btn-laser-bypass" onclick="setLaserState('bypass')">Authorised</button>
+              </div>
+            </div>
+            <div class="circuit-stage">
+              <svg viewBox="0 0 640 220" role="img" aria-label="Microcontroller and laser security signal schematic">
+                <defs>
+                  <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)" />
+                  </marker>
+                </defs>
+                <rect x="20" y="34" width="118" height="62" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="79" y="59" text-anchor="middle" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">LASER DIODE</text>
+                <text x="79" y="77" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="10">5V TX Emitter</text>
+
+                <line id="svg-laser-beam-1" x1="138" y1="65" x2="210" y2="65" stroke="var(--error)" stroke-width="2.5" stroke-dasharray="6 3" />
+                <line id="svg-laser-beam-2" x1="210" y1="65" x2="275" y2="65" stroke="var(--error)" stroke-width="2.5" stroke-dasharray="6 3" />
+                <rect id="svg-obstacle" x="196" y="42" width="24" height="46" rx="3" fill="var(--error-tint)" stroke="var(--error)" stroke-width="1.5" opacity="0" />
+                <text id="svg-obstacle-txt" x="208" y="30" text-anchor="middle" fill="var(--error)" font-family="Geist Mono, monospace" font-size="10" opacity="0">OBSTRUCTION</text>
+
+                <rect x="275" y="34" width="118" height="62" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="334" y="59" text-anchor="middle" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">LDR SENSOR</text>
+                <text id="svg-ldr-reading" x="334" y="77" text-anchor="middle" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="10">ADC: 920 (LOCK)</text>
+
+                <path d="M 334 96 V 136" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#arrow-cyan)" />
+
+                <rect id="svg-mcu-box" x="242" y="138" width="184" height="64" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" />
+                <text x="334" y="164" text-anchor="middle" fill="var(--on-primary-container)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">MICROCONTROLLER</text>
+                <text id="svg-mcu-state" x="334" y="184" text-anchor="middle" fill="var(--primary)" font-family="Geist Mono, monospace" font-size="10">STATE: MONITORING</text>
+
+                <path d="M 426 170 H 482" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#arrow-cyan)" />
+                <rect id="svg-alert-box" x="486" y="138" width="134" height="64" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="553" y="164" text-anchor="middle" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">ALERT RELAY</text>
+                <text id="svg-alert-txt" x="553" y="184" text-anchor="middle" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="10">BUZZER: IDLE</text>
+              </svg>
+            </div>
+            <div class="serial-readout" id="laser-serial-log" aria-live="polite">
+              <span class="data-label">Serial Event Monitor</span>
+              <span>[08:00:01] TX_LASER=HIGH · ADC_LDR=920 · THRESHOLD=500 · STATUS=SECURE_LOCKED</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Spotlight 4: Dynamic Attendance & Report Card Automation -->
+        <article class="spotlight-card is-reverse reveal">
+          <div class="interactive-lab">
+            <span class="data-label">Interconnected Workbook Data Pipeline</span>
+            <div class="circuit-stage">
+              <svg viewBox="0 0 620 235" role="img" aria-label="Automated Google Sheets pipeline connecting Daily Teaching Plan, Report Cards, and Attendance">
+                <defs>
+                  <marker id="arrow-sage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--tertiary)" />
+                  </marker>
+                </defs>
+                <rect x="16" y="20" width="175" height="54" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="103" y="43" text-anchor="middle" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">DAILY TEACHING PLAN</text>
+                <text x="103" y="61" text-anchor="middle" fill="var(--primary)" font-family="Geist Mono, monospace" font-size="10">4CP0 (37) · 4IT1 (40)</text>
+
+                <rect x="16" y="92" width="175" height="54" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="103" y="115" text-anchor="middle" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">SUBJECT PAPER MARKS</text>
+                <text x="103" y="133" text-anchor="middle" fill="var(--primary)" font-family="Geist Mono, monospace" font-size="10">8 Subjects · P1 + P2</text>
+
+                <rect x="16" y="164" width="175" height="54" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="103" y="187" text-anchor="middle" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">MONTHLY DAILY LOG</text>
+                <text x="103" y="205" text-anchor="middle" fill="var(--primary)" font-family="Geist Mono, monospace" font-size="10">113 Working Days</text>
+
+                <path d="M 191 47 H 248" stroke="var(--tertiary)" stroke-width="1.5" marker-end="url(#arrow-sage)" />
+                <path d="M 191 119 H 248" stroke="var(--tertiary)" stroke-width="1.5" marker-end="url(#arrow-sage)" />
+                <path d="M 191 191 H 248" stroke="var(--tertiary)" stroke-width="1.5" marker-end="url(#arrow-sage)" />
+
+                <rect x="252" y="34" width="144" height="170" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" />
+                <text x="324" y="64" text-anchor="middle" fill="var(--on-primary-container)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">AUTO-CHECK &amp;</text>
+                <text x="324" y="80" text-anchor="middle" fill="var(--on-primary-container)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">GRADING ENGINE</text>
+                <line x1="270" y1="96" x2="378" y2="96" stroke="var(--outline)" stroke-width="1" />
+                <text x="324" y="118" text-anchor="middle" fill="var(--primary)" font-family="Geist Mono, monospace" font-size="10">TP vs Daily Match</text>
+                <text x="324" y="140" text-anchor="middle" fill="var(--primary)" font-family="Geist Mono, monospace" font-size="10">A*/9 to U Scale</text>
+                <text x="324" y="162" text-anchor="middle" fill="var(--primary)" font-family="Geist Mono, monospace" font-size="10">Cohort Rank Sort</text>
+                <text x="324" y="184" text-anchor="middle" fill="var(--primary)" font-family="Geist Mono, monospace" font-size="10">Attendance % Sync</text>
+
+                <path d="M 396 64 H 442" stroke="var(--tertiary)" stroke-width="1.5" marker-end="url(#arrow-sage)" />
+                <path d="M 396 119 H 442" stroke="var(--tertiary)" stroke-width="1.5" marker-end="url(#arrow-sage)" />
+                <path d="M 396 174 H 442" stroke="var(--tertiary)" stroke-width="1.5" marker-end="url(#arrow-sage)" />
+
+                <rect x="446" y="34" width="158" height="48" rx="6" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="1.2" />
+                <text x="525" y="55" text-anchor="middle" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="10" font-weight="600">PACING TRACKER</text>
+                <text x="525" y="71" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="10">7 Auto-Check Rules</text>
+
+                <rect x="446" y="95" width="158" height="48" rx="6" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="1.2" />
+                <text x="525" y="116" text-anchor="middle" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="10" font-weight="600">REPORT CARD PDF</text>
+                <text x="525" y="132" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="10">11 Student Profiles</text>
+
+                <rect x="446" y="156" width="158" height="48" rx="6" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="1.2" />
+                <text x="525" y="177" text-anchor="middle" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="10" font-weight="600">EXEC DASHBOARD</text>
+                <text x="525" y="193" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="10">Monthly &amp; Term KPIs</text>
+              </svg>
             </div>
           </div>
 
           <div class="spotlight-narrative">
-            <span class="spotlight-index">Spotlight 04 · Cloud Migration &amp; LMS Infrastructure</span>
-            <h3>Campus Cloud Migration &amp; Remote Learning Architecture</h3>
+            <span class="spotlight-index">Spotlight 04 · Academic Data Automation</span>
+            <h3>Dynamic Attendance &amp; Report Card Automation</h3>
             <p>
-              Spearheaded the institutional transformation of Seabreeze International School’s academic records and emergency remote instruction framework as Head of IT Department (2020–2025).
+              Engineered interconnected Google Workspace &amp; Sheets automation engines powering live IGCSE coordination, semester report cards, and daily attendance governance across student cohorts.
             </p>
             <ul class="spotlight-bullets">
-              <li><strong>School-Wide Cloud Migration:</strong> Consolidated fragmented administrative and student academic files into a centralized, secure cloud repository, cutting document retrieval latency and raising staff operational efficiency by <strong>40%</strong>.</li>
-              <li><strong>COVID-19 Continuity Rollout:</strong> Architected campus-wide Google Classroom and Zoom teaching environments, training <strong>20+ faculty members</strong> to achieve <strong>100% academic continuity</strong> with zero instructional downtime.</li>
-              <li><strong>Campus Lab &amp; Server Resilience:</strong> Administered multi-device labs, LAN topology, user ACLs, and hardware lifecycle maintenance sustaining <strong>99.8% uptime</strong>.</li>
+              <li><strong>Dynamic Report Card Generator:</strong> Automated Paper 1/Paper 2 mark aggregation, Edexcel 9-point grading (<code>A*/9</code> to <code>U</code>), class rank calculation, and teacher remarks for Class VIII (8 Electron, 2026).</li>
+              <li><strong>Student Attendance Executive Dashboard:</strong> Daily <code>P / A / N/C</code> log feeding individual lookup cards, monthly summaries, and 113-working-day semester rates across 11 active students.</li>
+              <li><strong>Syllabus &amp; Teaching Plan Auto-Checker:</strong> Cross-tab reconciliation comparing Teaching Plan allocations against Daily Teaching Plans across 4 semesters for 4CP0 Computer Science and 4IT1 ICT.</li>
             </ul>
             <div class="tag-row">
-              <span class="tech-tag">Cloud Migration</span>
-              <span class="tech-tag">Google Classroom LMS</span>
-              <span class="tech-tag">Zoom Administration</span>
-              <span class="tech-tag">Server &amp; ACL Security</span>
+              <span class="tech-tag">Google Workspace</span>
+              <span class="tech-tag">Cross-Tab Formulae</span>
+              <span class="tech-tag">Edexcel 4CP0 &amp; 4IT1</span>
+              <span class="tech-tag">Assessment Analytics</span>
+            </div>
+            <div>
+              <a class="btn btn-secondary btn-compact" href="#edtech-systems">
+                <i data-lucide="arrow-down-right" width="16" height="16" aria-hidden="true"></i>
+                Launch Live Systems Explorer Below
+              </a>
             </div>
           </div>
         </article>
@@ -1550,7 +1549,6 @@
           <div class="timeline-span-chart">
             <span class="data-label">Chronological Overlap (2017–2026)</span>
             <svg viewBox="0 0 600 138" role="img" aria-label="Career span chart from 2017 to 2026">
-              <!-- Year axis -->
               <g font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">
                 <text x="165" y="16">2017</text>
                 <text x="255" y="16">2019</text>
@@ -1566,7 +1564,6 @@
                 <line x1="435" y1="24" x2="435" y2="128" />
                 <line x1="525" y1="24" x2="525" y2="128" />
               </g>
-              <!-- Bars -->
               <text x="8" y="42" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="10">KIDS TUTORIAL</text>
               <rect x="542" y="31" width="46" height="14" rx="3" fill="var(--primary)" />
 
@@ -1587,13 +1584,13 @@
       </div>
     </section>
 
-    <!-- Live EdTech Systems Showcase -->
+    <!-- Live EdTech Systems Explorer -->
     <section class="section-block" id="edtech-systems">
       <div class="section-header">
         <span class="data-label">EdTech Systems Explorer</span>
         <h2>Inside the Production Syllabus Trackers, Report Card Engine, and Attendance Dashboard</h2>
         <p>
-          Explore the actual curriculum structures, Class VIII (8 Electron) semester assessment records, and 2026 student attendance logs built to govern Pearson Edexcel IGCSE cohorts.
+          Explore the curriculum structures, Class VIII (8 Electron) semester assessment records, and 2026 student attendance logs engineered to govern Pearson Edexcel IGCSE cohorts.
         </p>
       </div>
 
@@ -1679,7 +1676,7 @@
             <div class="well" style="display: grid; gap: var(--space-md);" id="rc-card-preview"></div>
             <div class="chart-box">
               <span class="data-label">Cohort Semester 2 Percentage Ranking (11 Students)</span>
-              <div id="rc-cohort-chart" style="min-height: 260px;"></div>
+              <div id="rc-cohort-chart" style="min-height: 280px;"></div>
             </div>
           </div>
         </div>
@@ -1703,7 +1700,7 @@
               <span class="metric-delta">Academic Year 2026</span>
             </div>
             <div class="well">
-              <span class="data-label">Dec 2026 Log (8 Days)</span>
+              <span class="data-label">Monthly Snapshot (8 Days)</span>
               <div class="metric-value">100.0%</div>
               <span class="metric-delta">All 11 Active Students</span>
             </div>
@@ -1727,7 +1724,7 @@
                   <th>Student Name</th>
                   <th>ID Number</th>
                   <th>Status</th>
-                  <th class="num">Dec Days (8)</th>
+                  <th class="num">Feb Summary (8 Days)</th>
                   <th class="num">Sem 2 Present (113)</th>
                   <th class="num">Sem 2 Attendance %</th>
                 </tr>
@@ -1739,1145 +1736,1023 @@
       </div>
     </section>
 
-    <!-- Contact & Start a Project -->
-    <section class="section-block" id="start-project">
+    <!-- Contact Section: Ways to Connect (No Inquiry Forms, No Copy Buttons) -->
+    <section class="section-block" id="ways-to-connect">
       <div class="section-header">
-        <span class="data-label">Contact &amp; Collaboration</span>
-        <h2>Start a Project With Me</h2>
-        <p class="inquiry-intro">
-          Have a school, academic, EdTech, or IT project in mind? Share a few details below.
-          I will review your requirements and get back to you by email.
+        <span class="data-label">Contact</span>
+        <h2>Ways to Connect</h2>
+        <p>
+          Open to discussions regarding IGCSE coordination, ICT and Computer Science curriculum planning, educational technology systems, and campus IT leadership in Dhaka or remotely.
         </p>
       </div>
 
-      <div class="contact-grid">
-        <div class="panel" style="display: grid; gap: var(--space-md);">
-          <span class="data-label">Ways to connect</span>
-          <h3>Let's discuss your requirements.</h3>
-          <p>
-            I welcome enquiries about IGCSE coordination, ICT curriculum planning,
-            educational technology, school data systems, assessment workflows, and IT operations.
-          </p>
-          <div class="contact-item">
-            <div><span class="data-label">Email</span><div class="contact-value">jubair.karnine007@gmail.com</div></div>
-            <button type="button" class="btn btn-secondary btn-compact"
-              onclick="copyContact('jubair.karnine007@gmail.com', 'Email')">Copy</button>
-          </div>
-          <div class="contact-item">
-            <div><span class="data-label">Phone</span><div class="contact-value">+8801947505709</div></div>
-            <button type="button" class="btn btn-secondary btn-compact"
-              onclick="copyContact('+8801947505709', 'Phone')">Copy</button>
-          </div>
-          <div class="contact-item">
-            <div><span class="data-label">Location</span><div class="contact-value">Dhaka, Bangladesh</div></div>
-          </div>
-          <div class="well">
-            <span class="data-label">What happens next?</span>
-            <p style="margin-top: var(--space-xs);">
-              Your project details are sent to me. I can then review the scope,
-              discuss the timeline, and decide on suitable next steps with you.
-            </p>
-          </div>
-          <div class="inline-feedback" id="copy-feedback" aria-live="polite"></div>
+      <div class="connect-panel">
+        <div class="connect-grid">
+          <a class="connect-card" /*href="mailto:jubair.karnine007@gmail.com"*/ onclick="announceConnect('email')">
+            <div class="connect-card-head">
+              <span class="data-label">Email</span>
+                <i data-lucide="mail" width="20" height="20"></i>
+              </span>
+            </div>
+            <span class="connect-cta-label">Mail Me</span>
+            <span class="connect-handle">jubair.karnine007@gmail.com</span>
+          </a>
+
+          <a class="connect-card" /*href="sms:+8801947505709"*/ onclick="announceConnect('phone')">
+            <div class="connect-card-head">
+              <span class="data-label">Phone</span>
+            
+                <i data-lucide="smartphone" width="20" height="20"></i>
+              </span>
+            </div>
+            <span class="connect-cta-label">Message Me</span>
+            <span class="connect-handle">+880-1947505709</span>
+          </a>
+
+          <a class="connect-card" /*href="#connect-channel-status"*/ onclick="announceConnect('whatsapp'); return false;">
+            <div class="connect-card-head">
+              <span class="data-label">WhatsApp</span>
+     
+                <i data-lucide="message-circle" width="20" height="20"></i>
+              </span>
+            </div>
+            <span class="connect-cta-label">WhatsApp Me</span>
+            <span class="connect-handle">+880-1947505709</span>
+          </a>
+
+          <a class="connect-card" /*href="#connect-channel-status"*/ onclick="announceConnect('linkedin'); return false;">
+            <div class="connect-card-head">
+              <span class="data-label">LinkedIn</span>
+           
+                <i data-lucide="linkedin" width="20" height="20"></i>
+              </span>
+            </div>
+            <span class="connect-cta-label">Connect Me</span>
+            <span class="connect-handle">Jubair Jull Karnine</span>
+          </a>
         </div>
 
-        <form class="panel inquiry-form" id="projectInquiryForm">
-          <div>
-            <span class="data-label">Project inquiry</span>
-            <h3 style="margin-top: var(--space-xs);">Tell me what you have in mind.</h3>
-            <p class="inquiry-note" style="margin-top: var(--space-xs);">Fields marked * are required.</p>
+        <div class="connect-status-bar">
+          <div id="connect-channel-status" class="status-chip is-cyan" aria-live="polite">
+            Based in Dhaka, Bangladesh · Available via Email, SMS, WhatsApp, and LinkedIn
           </div>
-
-          <div class="field-group">
-            <label class="field-label" for="inq-name">Your name *</label>
-            <input class="field-input" id="inq-name" name="name" type="text"
-              placeholder="Your full name" autocomplete="name" required maxlength="120">
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="inq-institution">School / Institution / Organisation</label>
-            <input class="field-input" id="inq-institution" name="institution" type="text"
-              placeholder="Organisation name (optional)" autocomplete="organization" maxlength="160">
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="inq-email">Email address *</label>
-            <input class="field-input" id="inq-email" name="email" type="email"
-              placeholder="name@example.com" autocomplete="email" required maxlength="180">
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="inq-topic">Engagement focus *</label>
-            <select class="field-select" id="inq-topic" name="engagement" required>
-              <option value="" selected disabled>Select the service you are interested in</option>
-              <option value="IGCSE / EdTech Coordination</option>
-              <option value="ICT Curriculum &amp; Lesson Planning">ICT Curriculum &amp; Development</option>
-              <option value="Educational Technology Implementation">Educational Technology Implementation</option>
-              <option value="School Management &amp; Data Systems">School Management &amp; Data Systems</option>
-              <option value="Academic Assessment &amp; Reporting Systems">Academic Assessment &amp; Reporting Systems</option>
-              <option value="IT Administration &amp; Infrastructure">IT Administration &amp; Infrastructure</option>
-              <option value="Other Project / Consultation">Other Project / Consultation</option>
-            </select>
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="inq-message">Project or academic scope *</label>
-            <textarea class="field-textarea" id="inq-message" name="scope"
-              placeholder="Describe the work you need, your goals, expected timeline, cohort size, or technical requirements..."
-              required minlength="10" maxlength="5000"></textarea>
-          </div>
-
-          <div class="honeypot-field" aria-hidden="true">
-            <label for="inq-website">Website</label>
-            <input id="inq-website" name="website" type="text" tabindex="-1" autocomplete="off">
-          </div>
-
-          <div class="inquiry-actions">
-            <button type="submit" class="btn btn-primary" id="inq-submit">
-              <i data-lucide="send" width="16" height="16" aria-hidden="true"></i>
-              Submit Project Inquiry
-            </button>
-            <button type="button" class="btn btn-secondary" id="inq-copy">
-              <i data-lucide="copy" width="16" height="16" aria-hidden="true"></i>
-              Copy Inquiry Brief
-            </button>
-          </div>
-          <p class="inline-feedback" id="inq-feedback" role="status" aria-live="polite"></p>
-          <div class="well inquiry-preview" id="inq-preview" aria-live="polite"></div>
-          <p class="inquiry-note">Your details are used only to respond to this project enquiry.</p>
-        </form>
+          <span class="data-label">Dhaka, Bangladesh</span>
+        </div>
       </div>
     </section>
 
-
     <!-- Footer -->
     <footer class="site-footer">
-      <div class="footer-sources">
-        <span class="data-label">Source Grounding</span>
-        <p>
-          Compiled from professional credentials (Jubair Jull Karnine CV), Class 8 Computer Science (4CP0) &amp; ICT (4IT1) Syllabus &amp; Teaching Plan Workbooks (2027–2028), Class 8 Semester 2 Academic Report Cards (2026), and Students Attendance Executive Dashboard (2026).
-        </p>
+      <div class="footer-brand">
+        <span class="footer-prompt">Tell me what you have in mind.</span>
+        <div class="footer-meta">
+          <span>Jubair Jull Karnine</span>
+          <span aria-hidden="true">·</span>
+          <span>Educational Technology Leader</span>
+        </div>
       </div>
       <a class="btn btn-secondary btn-compact" href="#top">
         <i data-lucide="arrow-up" width="16" height="16" aria-hidden="true"></i>
         Back to Top
       </a>
     </footer>
-  </div>
+  </main>
 
   <script>
-    /* ============================================================
-       DATA DEFINITIONS (Backticks used throughout for safe escaping)
-       ============================================================ */
-    const WEB_APPS = {
-      classroom: {
-        tables: [
-          {
-            name: `students_roster`,
-            fields: [`id (PK)`, `roll_number`, `full_name`, `section_id (FK)`, `status`]
-          },
-          {
-            name: `coursework_tasks`,
-            fields: [`task_id (PK)`, `subject_code`, `subtopic_ref`, `due_date`, `rubric_max`]
-          },
-          {
-            name: `submissions_log`,
-            fields: [`sub_id (PK)`, `task_id (FK)`, `student_id (FK)`, `score`, `feedback`]
-          }
-        ],
-        note: `Digital Classroom Management: Supports coursework distribution, automated rubric evaluation, and cohort progress visibility across IGCSE ICT and Computer Science classes.`
+    // =========================================================================
+    // 1. LMS & Cloud Migration Layer Data (Spotlight 01)
+    // =========================================================================
+    const LMS_LAYERS = {
+      continuity: {
+        title: `COVID-19 Remote Pedagogy & LMS Continuity`,
+        text: `Architected campus-wide Google Classroom and Zoom digital learning environments during emergency school closures, onboarding 20+ faculty members and sustaining 100% academic continuity with zero instructional downtime.`
       },
-      library: {
-        tables: [
-          {
-            name: `catalog_books`,
-            fields: [`book_id (PK)`, `isbn`, `title`, `category`, `copies_avail`]
-          },
-          {
-            name: `borrowers`,
-            fields: [`member_id (PK)`, `student_ref`, `cohort`, `max_quota`, `active_flag`]
-          },
-          {
-            name: `circulation_tx`,
-            fields: [`tx_id (PK)`, `book_id (FK)`, `member_id (FK)`, `issued_at`, `returned_at`]
-          }
-        ],
-        note: `Library Inventory Management: Indexed MySQL catalog preventing over-allocation, tracking active loans, and speeding book availability lookups across school collections.`
+      cloud: {
+        title: `School-Wide Cloud Repository Transition`,
+        text: `Spearheaded the migration of fragmented on-premise academic records and administrative files into a structured, access-controlled cloud repository, cutting document retrieval latency and improving staff workflow efficiency by 40%.`
       },
-      commerce: {
-        tables: [
-          {
-            name: `products_sku`,
-            fields: [`sku_id (PK)`, `title`, `price_bdt`, `stock_qty`, `category_id`]
-          },
-          {
-            name: `orders_header`,
-            fields: [`order_id (PK)`, `customer_id (FK)`, `order_status`, `created_at`]
-          },
-          {
-            name: `order_items`,
-            fields: [`item_id (PK)`, `order_id (FK)`, `sku_id (FK)`, `qty`, `unit_price`]
-          }
-        ],
-        note: `Amader Deals (Part-Time Web Dev & DBA, 2021): Tuned relational MySQL queries and resolved PHP/HTML/Python interface bottlenecks to sustain continuous commercial storefront operations.`
+      acl: {
+        title: `Campus Server Resilience, LAN & Access Governance`,
+        text: `Administered on-premise servers, multi-device computer laboratories, user access control lists (ACLs), and routine security maintenance across an 80+ student environment, maintaining 99.8% uptime and digital child protection compliance.`
       }
     };
 
+    function setLmsLayer(key) {
+      const data = LMS_LAYERS[key];
+      if (!data) return;
+      ['continuity', 'cloud', 'acl'].forEach((k) => {
+        const btn = document.getElementById(`btn-lms-${k}`);
+        if (btn) btn.classList.toggle('is-active', k === key);
+      });
+      const detailEl = document.getElementById('lms-layer-detail');
+      if (detailEl) {
+        detailEl.innerHTML = `<span class="data-label">${data.title}</span><p style="margin-top: var(--space-xs);">${data.text}</p>`;
+      }
+    }
+
+    // =========================================================================
+    // 2. Web Applications Inspector Data (Spotlight 02)
+    // =========================================================================
+    const WEB_APPS = {
+      classroom: {
+        tables: [
+          { name: `users_roles`, fields: [`user_id (PK)`, `role (teacher | student)`, `full_name`, `cohort_code`] },
+          { name: `assignments`, fields: [`assign_id (PK)`, `topic_code`, `due_date`, `rubric_max`] },
+          { name: `submissions`, fields: [`sub_id (PK)`, `assign_id (FK)`, `student_id (FK)`, `marks_awarded`] }
+        ],
+        note: `Digital Classroom Management: PHP/MySQL portal enabling structured coursework distribution, student submission tracking, and formative rubric logging.`
+      },
+      library: {
+        tables: [
+          { name: `catalogue_books`, fields: [`isbn_id (PK)`, `title_indexed`, `subject_tag`, `copies_avail`] },
+          { name: `borrowers`, fields: [`member_id (PK)`, `student_roll`, `status_active`, `loan_limit`] },
+          { name: `circulation_log`, fields: [`txn_id (PK)`, `isbn_id (FK)`, `checkout_date`, `return_status`] }
+        ],
+        note: `Library Inventory Management: Relational MySQL schema with fast indexed search queries, borrower tracking, and automated overdue state checks.`
+      },
+      commerce: {
+        tables: [
+          { name: `products_sku`, fields: [`sku_id (PK)`, `category_id (FK)`, `unit_price`, `stock_qty`] },
+          { name: `orders_header`, fields: [`order_id (PK)`, `customer_id (FK)`, `payment_state`, `created_at`] },
+          { name: `query_optimiser`, fields: [`composite_idx`, `slow_query_fix`, `php_pdo_layer`, `python_sync`] }
+        ],
+        note: `Amader Deals (Part-Time Web Developer & DBA, Mar–Dec 2021): Engineered responsive PHP/HTML storefronts and optimised relational MySQL queries with Python backend scripts.`
+      }
+    };
+
+    function setWebApp(key) {
+      const app = WEB_APPS[key];
+      if (!app) return;
+      ['classroom', 'library', 'commerce'].forEach((k) => {
+        const btn = document.getElementById(`btn-app-${k}`);
+        if (btn) btn.classList.toggle('is-active', k === key);
+      });
+      const bodyEl = document.getElementById('webapp-inspector-body');
+      const noteEl = document.getElementById('webapp-workflow-note');
+      if (bodyEl) {
+        bodyEl.innerHTML = app.tables.map((t) => `
+          <div class="schema-box">
+            <h4>${t.name}</h4>
+            <ul class="schema-fields">${t.fields.map((f) => `<li>${f}</li>`).join('')}</ul>
+          </div>
+        `).join('');
+      }
+      if (noteEl) {
+        noteEl.innerHTML = `<span class="data-label">Workflow Architecture</span><p style="margin-top: var(--space-xs);">${app.note}</p>`;
+      }
+    }
+
+    // =========================================================================
+    // 3. Laser Security Simulator (Spotlight 03)
+    // =========================================================================
+    function setLaserState(mode) {
+      ['armed', 'breach', 'bypass'].forEach((m) => {
+        const btn = document.getElementById(`btn-laser-${m}`);
+        if (btn) btn.classList.toggle('is-active', m === mode);
+      });
+
+      const beam1 = document.getElementById('svg-laser-beam-1');
+      const beam2 = document.getElementById('svg-laser-beam-2');
+      const obstacle = document.getElementById('svg-obstacle');
+      const obstacleTxt = document.getElementById('svg-obstacle-txt');
+      const ldrReading = document.getElementById('svg-ldr-reading');
+      const mcuState = document.getElementById('svg-mcu-state');
+      const alertTxt = document.getElementById('svg-alert-txt');
+      const alertBox = document.getElementById('svg-alert-box');
+      const logBox = document.getElementById('laser-serial-log');
+
+      if (!beam1 || !beam2 || !obstacle || !obstacleTxt || !ldrReading || !mcuState || !alertTxt || !alertBox || !logBox) return;
+
+      if (mode === 'armed') {
+        beam1.setAttribute('stroke', 'var(--error)');
+        beam2.setAttribute('stroke', 'var(--error)');
+        beam2.setAttribute('opacity', '1');
+        obstacle.setAttribute('opacity', '0');
+        obstacleTxt.setAttribute('opacity', '0');
+        ldrReading.textContent = `ADC: 920 (LOCK)`;
+        ldrReading.setAttribute('fill', 'var(--tertiary)');
+        mcuState.textContent = `STATE: MONITORING`;
+        mcuState.setAttribute('fill', 'var(--primary)');
+        alertTxt.textContent = `BUZZER: IDLE`;
+        alertTxt.setAttribute('fill', 'var(--tertiary)');
+        alertBox.setAttribute('stroke', 'var(--outline)');
+        logBox.innerHTML = `<span class="data-label">Serial Event Monitor</span><span>[08:00:01] TX_LASER=HIGH · ADC_LDR=920 · THRESHOLD=500 · STATUS=SECURE_LOCKED</span>`;
+      } else if (mode === 'breach') {
+        beam1.setAttribute('stroke', 'var(--error)');
+        beam2.setAttribute('stroke', 'var(--outline-variant)');
+        beam2.setAttribute('opacity', '0.35');
+        obstacle.setAttribute('opacity', '1');
+        obstacleTxt.setAttribute('opacity', '1');
+        ldrReading.textContent = `ADC: 112 (DROP)`;
+        ldrReading.setAttribute('fill', 'var(--error)');
+        mcuState.textContent = `STATE: INTERRUPT!`;
+        mcuState.setAttribute('fill', 'var(--error)');
+        alertTxt.textContent = `BUZZER: ACTIVE`;
+        alertTxt.setAttribute('fill', 'var(--error)');
+        alertBox.setAttribute('stroke', 'var(--error)');
+        logBox.innerHTML = `<span class="data-label">Serial Event Monitor</span><span style="color: var(--error);">[08:04:19] INTERRUPT_PIN=FALLING · ADC_LDR=112 &lt; 500 · ALARM_RELAY=HIGH · ACCESS_BREACH</span>`;
+      } else {
+        beam1.setAttribute('stroke', 'var(--tertiary)');
+        beam2.setAttribute('stroke', 'var(--tertiary)');
+        beam2.setAttribute('opacity', '0.45');
+        obstacle.setAttribute('opacity', '0');
+        obstacleTxt.setAttribute('opacity', '0');
+        ldrReading.textContent = `ADC: BYPASSED`;
+        ldrReading.setAttribute('fill', 'var(--data-3)');
+        mcuState.textContent = `STATE: AUTH_PASS`;
+        mcuState.setAttribute('fill', 'var(--tertiary)');
+        alertTxt.textContent = `BUZZER: MUTED`;
+        alertTxt.setAttribute('fill', 'var(--data-3)');
+        alertBox.setAttribute('stroke', 'var(--tertiary)');
+        logBox.innerHTML = `<span class="data-label">Serial Event Monitor</span><span style="color: var(--tertiary);">[08:06:02] AUTH_KEY=VERIFIED · RELAY=SAFE_DISARM · AUDIT_LOG=STAFF_ENTRY_OK</span>`;
+      }
+    }
+
+    // =========================================================================
+    // 4. Interactive Skills Matrix
+    // =========================================================================
     const SKILLS_DATA = {
       php: {
         cat: `Technical & Software Engineering`,
         title: `PHP`,
-        desc: `Engineered server-side application logic for commercial e-commerce platforms and custom institutional management portals including Digital Classroom and Library Inventory modules.`,
-        evidence: `Amader Deals (2021) & Campus Web Applications`,
-        focus: `Server-Side Web Logic`
+        desc: `Server-side web engineering for commercial e-commerce platforms and custom institutional web portals, including Digital Classroom and Library Inventory modules.`,
+        evidence: `Amader Deals (2021) & School Web Applications`,
+        focus: `Production Web Backend`
       },
       mysql: {
         cat: `Technical & Software Engineering`,
         title: `MySQL`,
-        desc: `Designed normalized relational schemas with primary/foreign keys and optimized slow backend queries to improve response speed and data integrity.`,
-        evidence: `Amader Deals DBA & Library/Classroom Databases`,
-        focus: `Relational Query Tuning`
+        desc: `Relational database design, indexing, query optimisation, and transactional integrity across educational inventory systems and production e-commerce storefronts.`,
+        evidence: `Amader Deals DBA (2021) & Library Inventory Schema`,
+        focus: `Relational Data Architecture`
       },
       python: {
         cat: `Technical & Software Engineering`,
         title: `Python`,
-        desc: `Applied Python for backend web utilities, algorithmic problem solving, and Pearson Edexcel 4CP0 Paper 2 practical programming instruction (arrays, validation, file I/O, subprograms).`,
-        evidence: `Amader Deals & IGCSE 4CP0 Practical Instruction`,
-        focus: `Backend & 4CP0 Coding`
+        desc: `High-level programming instruction for Pearson Edexcel 4CP0 Computer Science (algorithms, 1D/2D arrays, file I/O, validation, and subprograms) plus backend scripting.`,
+        evidence: `4CP0 Teaching Plan (2027–2028) & Amader Deals`,
+        focus: `Algorithmic & Backend Code`
       },
       htmlcss: {
         cat: `Technical & Software Engineering`,
         title: `HTML & CSS`,
-        desc: `Built responsive web interfaces and delivered structured web authoring coursework covering HTML5 semantics, navigation menus, hyperlinks, and CSS styling under 4IT1 Topic 6.4.`,
-        evidence: `Web Engineering & Edexcel 4IT1 Practical Labs`,
-        focus: `Frontend & Web Authoring`
+        desc: `Semantic document structure, responsive layout engineering, and practical IGCSE ICT 4IT1 Web Authoring instruction (multi-page wireframes, hyperlinks, and CSS styling).`,
+        evidence: `4IT1 Subtopic 6.4 & Institutional Web Portals`,
+        focus: `Web Front-End & Authoring`
       },
       microcontrollers: {
         cat: `Technical & Software Engineering`,
         title: `Microcontrollers & Laser Sensors`,
-        desc: `Prototyped physical security hardware pairing focused laser emitters with photo-sensor receiver stages and microcontroller interrupt logic for perimeter breach alerts.`,
-        evidence: `Physical Security Hardware Prototype`,
-        focus: `Embedded Access Alert`
+        desc: `Embedded hardware prototyping pairing 5V laser emitters, LDR receiver dividers, ADC threshold filtering, and microcontroller interrupt routines for physical access alerts.`,
+        evidence: `Hardware Perimeter Security Prototype`,
+        focus: `Embedded Physical Computing`
       },
       javac: {
         cat: `Technical & Software Engineering`,
         title: `Java & C (Foundations)`,
-        desc: `Grounded in low-level and object-oriented syntax supporting multi-language Paper 2 programming pedagogy (Python, C#, or Java) and embedded C hardware control.`,
-        evidence: `B.Sc. CSE (NSU) & 4CP0 Curriculum Delivery`,
-        focus: `Multi-Language Foundations`
+        desc: `Foundational systems and object-oriented programming grounded in B.Sc. CSE coursework and multi-language IGCSE 4CP0 practical readiness.`,
+        evidence: `North South University CSE & 4CP0 Specification`,
+        focus: `Core Systems Programming`
       },
       gworkspace: {
         cat: `EdTech Leadership & IT Infrastructure`,
         title: `Google Workspace for Education`,
-        desc: `Deployed campus-wide Google Classroom environments and engineered automated multi-tab Google Sheets pipelines for report cards, attendance dashboards, and syllabus tracking.`,
-        evidence: `Seabreeze LMS Rollout & Kids Tutorial Sheets`,
-        focus: `LMS & Sheets Automation`
+        desc: `Campus-wide Google Classroom administration and interconnected Google Sheets automation pipelines governing report cards, attendance logs, and syllabus auto-checks.`,
+        evidence: `Seabreeze International School & Kids Tutorial`,
+        focus: `LMS & Academic Automation`
       },
       serveradmin: {
         cat: `EdTech Leadership & IT Infrastructure`,
         title: `Server Admin & ACLs`,
-        desc: `Managed on-premise campus servers, user access control lists (ACLs), preventive maintenance schedules, and security updates sustaining 99.8% uptime.`,
-        evidence: `Head of IT Department, Seabreeze (2020–2025)`,
-        focus: `99.8% Uptime · Zero Breaches`
+        desc: `On-premise server governance, preventive maintenance, routine security patching, and user access control list (ACL) enforcement safeguarding institutional records.`,
+        evidence: `99.8% Uptime Record (Head of IT, 2020–2025)`,
+        focus: `Security & Reliability`
       },
       infrastructure: {
         cat: `EdTech Leadership & IT Infrastructure`,
         title: `LAN & Lab Infrastructure`,
-        desc: `Oversaw multi-device computer laboratories, local area networks, classroom terminals, and vendor SLAs supporting 80+ students and 20 staff members.`,
-        evidence: `Seabreeze & Kids Tutorial Campus Labs`,
-        focus: `80+ Students · 20 Staff`
+        desc: `End-to-end administration of multi-device student computer laboratories, local area networking, hardware lifecycle management, and vendor SLA coordination.`,
+        evidence: `80+ Students & 20 Staff Supported Daily`,
+        focus: `Campus IT Operations`
       },
       cloud: {
         cat: `EdTech Leadership & IT Infrastructure`,
         title: `Cloud Migration`,
-        desc: `Led full transition of student academic files and school administrative records to a secure cloud repository, reducing retrieval latency and improving workflow efficiency by 40%.`,
-        evidence: `Seabreeze School-Wide Cloud Migration`,
-        focus: `+40% Operational Efficiency`
+        desc: `Transitioned legacy local school records into centralised, permission-controlled cloud storage, eliminating file bottlenecks and improving workflow efficiency by 40%.`,
+        evidence: `+40% Staff Operational Efficiency`,
+        focus: `Digital Transformation`
       },
       facultydev: {
         cat: `EdTech Leadership & IT Infrastructure`,
         title: `Faculty Tech Workshops`,
-        desc: `Onboarded 20+ faculty members during emergency remote transitions and designed ongoing professional development workshops for academic software adoption.`,
-        evidence: `COVID-19 Continuity & Kids Tutorial PD`,
-        focus: `20+ Faculty Onboarded`
+        desc: `Designed and delivered hands-on capacity-building workshops enabling 20+ teaching staff to adopt Google Classroom, Zoom, and digital assessment tools without friction.`,
+        evidence: `20+ Faculty Onboarded · 100% Continuity`,
+        focus: `Teacher Capacity Building`
       },
       o365: {
         cat: `EdTech Leadership & IT Infrastructure`,
         title: `Office 365 & Adobe Illustrator`,
-        desc: `Utilized Microsoft Office 365 productivity suites for institutional administration and Adobe Illustrator for vector graphics and curriculum visual materials.`,
-        evidence: `Institutional Operations & ICT 6.2 Graphics`,
-        focus: `Productivity & Vector Design`
+        desc: `Advanced productivity suite instruction (Excel modelling, relational Access databases, Word mail merge) and vector graphic workflows aligned with 4IT1 Paper 2.`,
+        evidence: `4IT1 Software Skills (Topics 6.1–6.7)`,
+        focus: `Digital Productivity & Design`
       },
       edexcel4cp0: {
         cat: `Curriculum & Examination Administration`,
-        title: `Pearson Edexcel 4CP0 (Computer Science)`,
-        desc: `Mapped Topics 1–6 (Problem Solving, Programming, Data, Computers, Communication & Internet, Bigger Picture) into a 4-semester Teaching Plan and Daily TP preparing for Paper 1 (2h) and Paper 2 (3h).`,
-        evidence: `Class 8 CS Syllabus & TP (2027–2028)`,
-        focus: `37 Daily TP Lessons Mapped`
+        title: `Pearson Edexcel 4CP0 (CS)`,
+        desc: `Complete 2-year curriculum mapping across Topics 1–6 (Problem Solving, Programming, Data, Computers, Networks, Bigger Picture), 37 Daily TP lessons, and Paper 1/2 mocks.`,
+        evidence: `Class 8 Computer Science Syllabus & TP (2027–2028)`,
+        focus: `IGCSE Computer Science`
       },
       edexcel4it1: {
         cat: `Curriculum & Examination Administration`,
         title: `Pearson Edexcel 4IT1 (ICT)`,
-        desc: `Structured Topics 1–6 (Digital Devices, Connectivity, Operating Online, Online Services, Applying ICT, Software Skills) with practical labs in spreadsheets, databases, and HTML web authoring.`,
+        desc: `Structured 4-semester scheme covering Topics 1–6 (Digital Devices, Connectivity, Operating Online, Online Services, Applying ICT, Software Skills) and Paper 2 practical labs.`,
         evidence: `Class 8 ICT Syllabus & TP (2027–2028)`,
-        focus: `40 Daily TP Entries Mapped`
+        focus: `IGCSE ICT Coordination`
       },
       cambridge: {
         cat: `Curriculum & Examination Administration`,
         title: `Cambridge IGCSE Coordination`,
-        desc: `Directed academic operations across Cambridge and Pearson Edexcel IGCSE tracks, aligning pacing schedules and mock rubrics to guarantee 100% syllabus coverage.`,
-        evidence: `Kids Tutorial (Dec 2025–Present)`,
-        focus: `100% Syllabus Readiness`
+        desc: `Directing academic pacing schedules, formative evaluation rubrics, and syllabus completion governance across Cambridge Assessment International Education cohorts.`,
+        evidence: `Kids Tutorial (Dec 2025 – Present)`,
+        focus: `CAIE Academic Governance`
       },
       britishcouncil: {
         cat: `Curriculum & Examination Administration`,
         title: `British Council Logistics`,
-        desc: `Administered end-to-end British Council candidate registrations, compliance checks, and examination scheduling with zero administrative discrepancies.`,
-        evidence: `Kids Tutorial Examination Administration`,
-        focus: `Zero Compliance Errors`
+        desc: `End-to-end candidate registration, timetable compliance, and examination logistics administration eliminating scheduling discrepancies and meeting all board deadlines.`,
+        evidence: `Zero Compliance Discrepancies`,
+        focus: `Examination Compliance`
       },
       analytics: {
         cat: `Curriculum & Examination Administration`,
         title: `Assessment Analytics & Counselling`,
-        desc: `Built automated cohort tracking and conducted structured parent-teacher academic counselling sessions on study methodology, exam strategy, and student wellbeing.`,
-        evidence: `Class 8 Sem 2 Report Cards & Counselling`,
-        focus: `Data-Driven Mentoring`
+        desc: `Automated cohort mark analysis, Edexcel 9-point grade boundary tracking, and structured parent-teacher academic counselling on exam strategy and student wellbeing.`,
+        evidence: `Class VIII (8 Electron) Sem 2 Cohort Analytics`,
+        focus: `Data-Informed Counselling`
       }
     };
-
-    const TIMELINE_DATA = [
-      {
-        period: `December 2025 – Present`,
-        role: `ICT & IGCSE Coordinator`,
-        org: `Kids Tutorial · Dhaka, Bangladesh`,
-        badge: `Current Leadership Role`,
-        summary: `Directing Cambridge and Pearson Edexcel IGCSE academic operations, British Council examination logistics, faculty technology enablement, and campus ICT infrastructure.`,
-        points: [
-          `Monitor curriculum pacing schedules and assessment analytics across Pearson Edexcel (4CP0, 4IT1) and Cambridge cohorts to guarantee 100% syllabus coverage.`,
-          `Administer end-to-end British Council candidate registrations and compliance timelines with zero administrative discrepancies.`,
-          `Deliver IGCSE Computer Science and ICT instruction with formative evaluations grounded in official marking rubrics.`,
-          `Facilitate faculty capacity-building workshops and oversee campus computer laboratories, classroom terminals, and vendor SLAs.`,
-          `Lead parent-teacher academic counselling consultations covering exam strategy, study habits, and student wellbeing.`
-        ]
-      },
-      {
-        period: `July 2020 – November 2025`,
-        role: `Head of IT Department`,
-        org: `Seabreeze International School · Dhaka, Bangladesh`,
-        badge: `99.8% Uptime · +40% Efficiency`,
-        summary: `Led campus-wide IT operations, server and network administration, cloud migration, and emergency remote learning deployment for 80+ students and 20 staff members.`,
-        points: [
-          `Sustained a 99.8% system uptime record across server environments and student computer laboratories.`,
-          `Spearheaded school-wide cloud migration of student academic files and administrative records, boosting operational efficiency by 40%.`,
-          `Architected campus-wide Google Classroom and Zoom remote learning environments, onboarding 20+ faculty with 100% academic continuity and zero downtime.`,
-          `Administered on-premise servers, user access control lists (ACLs), preventive maintenance, and campus facility security audits.`
-        ]
-      },
-      {
-        period: `March 2021 – December 2021`,
-        role: `Web Developer & Database Administrator (Part-Time)`,
-        org: `Amader Deals · Dhaka, Bangladesh`,
-        badge: `Production E-Commerce Engineering`,
-        summary: `Engineered commercial e-commerce web interfaces and optimized relational MySQL databases alongside full-time school IT leadership.`,
-        points: [
-          `Built and maintained responsive commercial web applications using PHP, MySQL, HTML, and Python.`,
-          `Optimized relational MySQL database schemas and queries to accelerate backend response times.`,
-          `Diagnosed and resolved production interface issues to maintain uninterrupted storefront availability.`
-        ]
-      },
-      {
-        period: `July 2017 – June 2020`,
-        role: `Senior ICT Teacher`,
-        org: `Seabreeze International School · Dhaka, Bangladesh`,
-        badge: `K–O-Level Pedagogy`,
-        summary: `Formulated and taught an integrated ICT curriculum from Kindergarten through O-Level for 80+ students, establishing foundational programming and digital literacy.`,
-        points: [
-          `Introduced fundamental programming logic (KTurtle, Small Basic) and productivity tools aligned with Oxford international standards.`,
-          `Designed interactive project-based coursework that elevated student engagement and practical computer fluency.`,
-          `Maintained hardware/software health across computer labs and directed STEM competitions and digital literacy campaigns.`
-        ]
-      },
-      {
-        period: `Graduated 2019`,
-        role: `Bachelor of Science (B.Sc.) in Computer Science & Engineering`,
-        org: `North South University · Dhaka, Bangladesh`,
-        badge: `Engineering Foundation`,
-        summary: `Completed formal undergraduate training in algorithms, data structures, relational database management, computer networks, and software engineering.`,
-        points: [
-          `Core engineering grounding supporting full-stack web engineering, microcontroller prototyping, and Pearson Edexcel 4CP0 Computer Science instruction.`
-        ]
-      }
-    ];
-
-    const SYLLABUS_DATA = {
-      '4CP0': {
-        title: `Computer Science — Pearson Edexcel International GCSE (4CP0)`,
-        papers: `Paper 1 (4CP0/01 Written 2h/80m) & Paper 2 (4CP0/02 Practical 3h/80m)`,
-        dailyLessons: 37,
-        tpAllocated: 4,
-        autoChecks: `2/7 Done · TP Matching Active`,
-        subtopics: [
-          { topic: `Topic 1`, code: `1.1`, desc: `Algorithms: flowcharts, pseudocode, trace tables, bubble/merge sort, linear/binary search`, paper: `Paper 1 & Paper 2`, cov: `Year 1 (2027)` },
-          { topic: `Topic 1`, code: `1.2`, desc: `Decomposition & abstraction: problem requirements, sub-problems, real-world models`, paper: `Paper 1 & Paper 2`, cov: `Year 1 (2027)` },
-          { topic: `Topic 2`, code: `2.1`, desc: `Develop code: Python/C#/Java, readability, error types, test plans & trace tables`, paper: `Paper 1 & Paper 2`, cov: `Year 1–2 (2027–2028)` },
-          { topic: `Topic 2`, code: `2.2`, desc: `Constructs: sequencing, selection, iteration, subprograms & structural components`, paper: `Paper 1 & Paper 2`, cov: `Year 1 (2027)` },
-          { topic: `Topic 2`, code: `2.3`, desc: `Data types & structures: integer, real, Boolean, char, string, records, 1D/2D arrays, scope`, paper: `Paper 1 & Paper 2`, cov: `Year 1–2 (2027–2028)` },
-          { topic: `Topic 2`, code: `2.4`, desc: `Input/output: user input validation and reading/writing external text files`, paper: `Paper 1 & Paper 2`, cov: `Year 1–2 (2027–2028)` },
-          { topic: `Topic 2`, code: `2.5`, desc: `Operators: arithmetic (+, -, /, *, MOD, DIV), relational & logic (AND, OR, NOT)`, paper: `Paper 1 & Paper 2`, cov: `Year 1 (2027)` },
-          { topic: `Topic 2`, code: `2.6`, desc: `Subprograms: procedures, functions, parameters & library subprograms`, paper: `Paper 1 & Paper 2`, cov: `Year 2 (2028)` },
-          { topic: `Topic 3`, code: `3.1`, desc: `Binary & hexadecimal: signed/unsigned integers, two's complement, shifts & overflow`, paper: `Paper 1 & Paper 2`, cov: `Year 1 (2027)` },
-          { topic: `Topic 3`, code: `3.2`, desc: `Data representation: ASCII, Unicode, bitmap resolution/colour depth, sound sampling`, paper: `Paper 1 & Paper 2`, cov: `Year 1 (2027)` },
-          { topic: `Topic 3`, code: `3.3`, desc: `Storage & compression: IEC binary vs denary multiples, lossless/lossy (JPEG, MP3), RLE`, paper: `Paper 1 & Paper 2`, cov: `Year 1–2 (2027–2028)` },
-          { topic: `Topic 3`, code: `3.4`, desc: `Encryption: Pigpen, Caesar, Vigenère, and Rail Fence ciphers`, paper: `Paper 1 & Paper 2`, cov: `Year 2 (2028)` },
-          { topic: `Topic 4`, code: `4.1`, desc: `Machines & modelling: IPO model, sequential, parallel & multi-agent models`, paper: `Paper 1`, cov: `Year 1 (2027)` },
-          { topic: `Topic 4`, code: `4.2`, desc: `Hardware: Von Neumann FDE cycle, CPU, RAM/ROM/cache, magnetic/optical/SSD/cloud`, paper: `Paper 1`, cov: `Year 1 (2027)` },
-          { topic: `Topic 4`, code: `4.3`, desc: `Logic: truth tables (AND, OR, NOT) and problem logic statements`, paper: `Paper 1 & Paper 2`, cov: `Year 1–2 (2027–2028)` },
-          { topic: `Topic 4`, code: `4.4`, desc: `Software: OS functions, utilities (defrag, backup, anti-malware), system vs application`, paper: `Paper 1`, cov: `Year 1–2 (2027–2028)` },
-          { topic: `Topic 4`, code: `4.5`, desc: `Programming languages: high vs low level, assembler, compiler & interpreter`, paper: `Paper 1`, cov: `Year 2 (2028)` },
-          { topic: `Topic 5`, code: `5.1`, desc: `Networks: LAN/WAN/PAN, TCP/IP 4-layer model, HTTP/S, FTP, topologies, 3G/4G+`, paper: `Paper 1`, cov: `Year 1–2 (2027–2028)` },
-          { topic: `Topic 5`, code: `5.2`, desc: `Network security: firewalls, phishing, pharming, pen testing & secure systems`, paper: `Paper 1`, cov: `Year 2 (2028)` },
-          { topic: `Topic 5`, code: `5.3`, desc: `Internet & WWW: IPv4/IPv6, DNS, URLs, HTML, router, switch, modem, WAP`, paper: `Paper 1`, cov: `Year 2 (2028)` },
-          { topic: `Topic 6`, code: `6.1`, desc: `Emerging trends & impact: environmental, ethical, legal (IP/licensing), AI & quantum`, paper: `Paper 1`, cov: `Year 2 (2028)` },
-          { topic: `Practical`, code: `PA-1 / PA-2`, desc: `Computational thinking labs, arrays, validation, file I/O & full Paper 2 mock projects`, paper: `Paper 2`, cov: `Year 1–2 (2027–2028)` }
-        ],
-        competitions: `Semester Competitions: Flowchart & Algorithm Showdown · Code Readability & Bug Hunt · Binary, Hex & Compression Sprint · Logic Gates & Array Coding Challenge · Network Topology & Cyber Defence Poster · Subprograms & File I/O Showcase · Computational Thinking Capstone Showcase`
-      },
-      '4IT1': {
-        title: `ICT — Pearson Edexcel International GCSE (4IT1)`,
-        papers: `Paper 1 (Topics 1–4 Written) & Paper 2 (Topics 5–6 Practical Software Skills)`,
-        dailyLessons: 40,
-        tpAllocated: 0,
-        autoChecks: `Syllabus Populated · TP Pending Allocation`,
-        subtopics: [
-          { topic: `Topic 1`, code: `1.1–1.2`, desc: `Digital devices & features: PC, laptop, tablet, mainframe, portability, UI, energy`, paper: `Paper 1`, cov: `Year 1 (2027)` },
-          { topic: `Topic 1`, code: `1.3–1.6`, desc: `System/app software, input/output peripherals, magnetic/optical/SSD storage, RAM/ROM/CPU`, paper: `Paper 1`, cov: `Year 1 (2027)` },
-          { topic: `Topic 2`, code: `2.1–2.3`, desc: `Digital communications, bandwidth/latency, routers, switches, WAPs, ISPs & IP/MAC`, paper: `Paper 1`, cov: `Year 1 (2027)` },
-          { topic: `Topic 2`, code: `2.4–2.5`, desc: `LAN/peer-to-peer benefits & network security (passwords, firewalls, encryption, MAC filtering)`, paper: `Paper 1`, cov: `Year 1 (2027)` },
-          { topic: `Topic 3`, code: `3.1–3.3`, desc: `Data risks (malware, phishing, pharming), individual impact & remote home working`, paper: `Paper 1`, cov: `Year 1–2 (2027–2028)` },
-          { topic: `Topic 3`, code: `3.4–3.6`, desc: `Organisational & societal impact (digital divide), social networks, VLEs & e-safety`, paper: `Paper 1`, cov: `Year 1–2 (2027–2028)` },
-          { topic: `Topic 4`, code: `4.1–4.4`, desc: `Online goods & services, e-commerce impact, HTTPS/SSL/2FA & cloud computing`, paper: `Paper 1`, cov: `Year 1–2 (2027–2028)` },
-          { topic: `Topic 5`, code: `5.1–5.4`, desc: `Applying ICT: user needs, validation/verification, multi-app integration & evaluation`, paper: `Paper 1 & Paper 2`, cov: `Year 1–2 (2027–2028)` },
-          { topic: `Topic 6`, code: `6.1–6.3`, desc: `Word processing (mail merge), vector/bitmap graphics & presentation slide masters`, paper: `Paper 2`, cov: `Year 1–2 (2027–2028)` },
-          { topic: `Topic 6`, code: `6.4`, desc: `Web authoring: HTML structure, hyperlinks, images, navigation menus & CSS styling`, paper: `Paper 2`, cov: `Year 2 (2028)` },
-          { topic: `Topic 6`, code: `6.5–6.7`, desc: `Spreadsheets (IF, VLOOKUP, COUNTIF), relational databases (keys/queries/reports) & file management`, paper: `Paper 2`, cov: `Year 1–2 (2027–2028)` },
-          { topic: `Practical`, code: `PA-1 / PA-2`, desc: `Integrated Word/Excel/Graphics/DB/Web authoring lab tasks & full 3-hour Paper 2 mock`, paper: `Paper 2`, cov: `Year 1–2 (2027–2028)` }
-        ],
-        competitions: `Semester Competitions: Hardware & Software Showdown · Network Architect Challenge · Cyber Security Defenders · Practical Spreadsheet/Database Sprint · Digital Ethics & Sustainability Poster · Multi-Page Web Authoring Showcase · ICT Practical Capstone Showcase`
-      }
-    };
-
-    const STUDENTS_DATA = [
-      {
-        rank: 1, name: `Shaiyan Usman Ahmad`, id: `2015PG13`, achieved: 661, outOf: 750, pct: 88.13, grade: `A/7*`,
-        sem2AttPct: 100.00, sem2Days: 113, decDays: 8,
-        remark: `Shaiyan has once again led the class with an outstanding performance, excelling in Mathematics B, Chemistry, and Bangla. With a little extra polish in English Language B, he can achieve even more next term—keep aiming high!`,
-        subjects: [
-          { name: `English Language B`, gross: 100, total: 78, pct: `78.00%`, grade: `B/6` },
-          { name: `Bangla`, gross: 100, total: 90, pct: `90.00%`, grade: `A*/9` },
-          { name: `Mathematics B`, gross: 100, total: 96, pct: `96.00%`, grade: `A*/9` },
-          { name: `Further Pure Mathematics`, gross: 100, total: 84, pct: `84.00%`, grade: `A/7` },
-          { name: `Physics`, gross: 100, total: 86, pct: `86.00%`, grade: `A/7*` },
-          { name: `Chemistry`, gross: 150, total: 138, pct: `92.00%`, grade: `A*/9` },
-          { name: `Biology`, gross: 100, total: 89, pct: `89.00%`, grade: `A/7*` }
-        ]
-      },
-      {
-        rank: 4, name: `Taif Abdullah`, id: `20220401`, achieved: 622, outOf: 750, pct: 82.93, grade: `A/7*`,
-        sem2AttPct: 100.00, sem2Days: 113, decDays: 8,
-        remark: `Taif has made wonderful progress this semester, climbing in class rank with a strong showing in Biology. Building on this momentum in Mathematics and English will take his results even higher.`,
-        subjects: [
-          { name: `English Language B`, gross: 100, total: 75, pct: `75.00%`, grade: `B/6` },
-          { name: `Bangla`, gross: 100, total: 85, pct: `85.00%`, grade: `A/7*` },
-          { name: `Mathematics B`, gross: 100, total: 78, pct: `78.00%`, grade: `B/6` },
-          { name: `Further Pure Mathematics`, gross: 100, total: 78, pct: `78.00%`, grade: `B/6` },
-          { name: `Physics`, gross: 100, total: 86, pct: `86.00%`, grade: `A/7*` },
-          { name: `Chemistry`, gross: 150, total: 130, pct: `86.67%`, grade: `A/7*` },
-          { name: `Biology`, gross: 100, total: 90, pct: `90.00%`, grade: `A*/9` }
-        ]
-      },
-      {
-        rank: 5, name: `Aayan Ahsan`, id: `2016NS01`, achieved: 617, outOf: 750, pct: 82.27, grade: `A/7*`,
-        sem2AttPct: 100.00, sem2Days: 113, decDays: 8,
-        remark: `Aayan has shown solid dedication this semester, with strong results in Economics, Mathematics, and the sciences. Giving a little extra attention to English Language B and Bangla will help him achieve an even stronger all-around finish.`,
-        subjects: [
-          { name: `English Language B`, gross: 100, total: 73, pct: `73.00%`, grade: `B/6` },
-          { name: `Bangla`, gross: 100, total: 71, pct: `71.00%`, grade: `B/6` },
-          { name: `Mathematics B`, gross: 100, total: 89, pct: `89.00%`, grade: `A/7*` },
-          { name: `Further Pure Mathematics`, gross: 100, total: 83, pct: `83.00%`, grade: `A/7` },
-          { name: `Physics`, gross: 100, total: 81, pct: `81.00%`, grade: `A/7*` },
-          { name: `Chemistry`, gross: 150, total: 130, pct: `86.67%`, grade: `A/7*` },
-          { name: `Economics`, gross: 100, total: 90, pct: `90.00%`, grade: `A*/9` }
-        ]
-      },
-      {
-        rank: 6, name: `Affan Bin Akbar`, id: `2018K202`, achieved: 617, outOf: 750, pct: 82.27, grade: `A/7`,
-        sem2AttPct: 100.00, sem2Days: 113, decDays: 8,
-        remark: `Affan has maintained great consistency, standing out particularly in Economics and Chemistry. With targeted practice in Further Pure Mathematics, he has every potential to reach the top tier next semester.`,
-        subjects: [
-          { name: `English Language B`, gross: 100, total: 71, pct: `71.00%`, grade: `A/7` },
-          { name: `Bangla`, gross: 100, total: 83, pct: `83.00%`, grade: `A/7` },
-          { name: `Mathematics B`, gross: 100, total: 75, pct: `75.00%`, grade: `B/6` },
-          { name: `Further Pure Mathematics`, gross: 100, total: 69, pct: `69.00%`, grade: `C/5` },
-          { name: `Physics`, gross: 100, total: 87, pct: `87.00%`, grade: `A/7` },
-          { name: `Chemistry`, gross: 150, total: 135, pct: `90.00%`, grade: `A*/9` },
-          { name: `Economics`, gross: 100, total: 97, pct: `97.00%`, grade: `A*/9` }
-        ]
-      },
-      {
-        rank: 7, name: `Shafin Rahman`, id: `2015PG04`, achieved: 614, outOf: 750, pct: 81.87, grade: `A/7`,
-        sem2AttPct: 97.35, sem2Days: 110, decDays: 8,
-        remark: `Shafin has delivered a well-balanced performance across all science and math subjects, especially in Mathematics B. A little extra focus on English Language B will elevate his overall standing even further.`,
-        subjects: [
-          { name: `English Language B`, gross: 100, total: 68, pct: `68.00%`, grade: `A/7` },
-          { name: `Bangla`, gross: 100, total: 81, pct: `81.00%`, grade: `A/7` },
-          { name: `Mathematics B`, gross: 100, total: 90, pct: `90.00%`, grade: `A*/9` },
-          { name: `Further Pure Mathematics`, gross: 100, total: 84, pct: `84.00%`, grade: `A/7` },
-          { name: `Physics`, gross: 100, total: 84, pct: `84.00%`, grade: `A/7` },
-          { name: `Chemistry`, gross: 150, total: 126, pct: `84.00%`, grade: `A/7` },
-          { name: `Biology`, gross: 100, total: 81, pct: `81.00%`, grade: `—` }
-        ]
-      },
-      {
-        rank: 2, name: `Shah Amanat Farhad Shaan`, id: `2015PG15`, achieved: 690, outOf: 850, pct: 81.18, grade: `A/7*`,
-        sem2AttPct: 93.81, sem2Days: 106, decDays: 8,
-        remark: `Shaan has delivered a commendable performance this semester, excelling in Economics, Biology, and Physics. Focusing a bit more on Further Pure Mathematics will help him reach even greater heights.`,
-        subjects: [
-          { name: `English Language B`, gross: 100, total: 75, pct: `75.00%`, grade: `B/6` },
-          { name: `Bangla`, gross: 100, total: 85, pct: `85.00%`, grade: `A/7*` },
-          { name: `Mathematics B`, gross: 100, total: 78, pct: `78.00%`, grade: `B/6` },
-          { name: `Further Pure Mathematics`, gross: 100, total: 64, pct: `64.00%`, grade: `C/5` },
-          { name: `Physics`, gross: 100, total: 86, pct: `86.00%`, grade: `A/7*` },
-          { name: `Chemistry`, gross: 150, total: 125, pct: `83.33%`, grade: `A/7*` },
-          { name: `Biology`, gross: 100, total: 87, pct: `87.00%`, grade: `A/7*` },
-          { name: `Economics`, gross: 100, total: 90, pct: `90.00%`, grade: `A*/9` }
-        ]
-      },
-      {
-        rank: 3, name: `Barakatul Islam Pranta`, id: `2016NS02`, achieved: 645, outOf: 850, pct: 75.88, grade: `B/6`,
-        sem2AttPct: 95.58, sem2Days: 108, decDays: 8,
-        remark: `Barakatul has shown impressive consistency across Physics, Mathematics B, Bangla, and Economics. Strengthening English Language B will take his performance even further—keep up the great work!`,
-        subjects: [
-          { name: `English Language B`, gross: 100, total: 74, pct: `74.00%`, grade: `B/6` },
-          { name: `Bangla`, gross: 100, total: 88, pct: `88.00%`, grade: `A/7*` },
-          { name: `Mathematics B`, gross: 100, total: 89, pct: `89.00%`, grade: `A/7*` },
-          { name: `Further Pure Mathematics`, gross: 100, total: 80, pct: `80.00%`, grade: `A/7` },
-          { name: `Physics`, gross: 100, total: 93, pct: `93.00%`, grade: `A*/9` },
-          { name: `Chemistry`, gross: 150, total: 131, pct: `87.33%`, grade: `A/7*` },
-          { name: `Economics`, gross: 100, total: 90, pct: `90.00%`, grade: `A*/9` }
-        ]
-      },
-      {
-        rank: 9, name: `Syed Towfik Hasan Sowad`, id: `20190109`, achieved: 501, outOf: 750, pct: 66.80, grade: `C/5`,
-        sem2AttPct: 100.00, sem2Days: 113, decDays: 8,
-        remark: `Towfik has shown encouraging improvement this semester, particularly in Biology and Physics. Focusing regularly on Mathematics B and Further Pure Mathematics will help him turn his hard work into even better results.`,
-        subjects: [
-          { name: `English Language B`, gross: 100, total: 68, pct: `68.00%`, grade: `C/5` },
-          { name: `Bangla`, gross: 100, total: 75, pct: `75.00%`, grade: `B/6` },
-          { name: `Mathematics B`, gross: 100, total: 54, pct: `54.00%`, grade: `D/4` },
-          { name: `Further Pure Mathematics`, gross: 100, total: 31, pct: `31.00%`, grade: `F/2` },
-          { name: `Physics`, gross: 100, total: 82, pct: `82.00%`, grade: `A/7*` },
-          { name: `Chemistry`, gross: 150, total: 104, pct: `69.33%`, grade: `C/5` },
-          { name: `Biology`, gross: 100, total: 87, pct: `87.00%`, grade: `A/7*` }
-        ]
-      },
-      {
-        rank: 10, name: `Anisha Nawar Iqbal`, id: `20210301`, achieved: 556, outOf: 850, pct: 65.41, grade: `C/5`,
-        sem2AttPct: 100.00, sem2Days: 113, decDays: 8,
-        remark: `Anisha has shone brightly in Bangla and Economics this semester. With dedicated practice in Further Pure Mathematics and Physics, she has the talent to bounce back strongly in upcoming exams.`,
-        subjects: [
-          { name: `English Language B`, gross: 100, total: 74, pct: `74.00%`, grade: `A/7` },
-          { name: `Bangla`, gross: 100, total: 92, pct: `92.00%`, grade: `A*/9` },
-          { name: `Mathematics B`, gross: 100, total: 66, pct: `66.00%`, grade: `C/5` },
-          { name: `Further Pure Mathematics`, gross: 100, total: 19, pct: `19.00%`, grade: `U` },
-          { name: `Physics`, gross: 100, total: 55, pct: `55.00%`, grade: `D/4` },
-          { name: `Chemistry`, gross: 150, total: 94, pct: `62.67%`, grade: `C/5` },
-          { name: `Biology`, gross: 100, total: 70, pct: `70.00%`, grade: `B/6` },
-          { name: `Economics`, gross: 100, total: 86, pct: `86.00%`, grade: `A/7` }
-        ]
-      },
-      {
-        rank: 8, name: `Raiyan Chowdhury`, id: `2016NS08`, achieved: 517, outOf: 850, pct: 60.82, grade: `C/5`,
-        sem2AttPct: 100.00, sem2Days: 113, decDays: 8,
-        remark: `Raiyan has shown commendable commitment, performing well in Physics and Bangla. With steady practice in English Language B, Chemistry, and Further Pure Mathematics, he can make strong progress in upcoming exams.`,
-        subjects: [
-          { name: `English Language B`, gross: 100, total: 54, pct: `54.00%`, grade: `A/7` },
-          { name: `Bangla`, gross: 100, total: 80, pct: `80.00%`, grade: `A/7` },
-          { name: `Mathematics B`, gross: 100, total: 70, pct: `70.00%`, grade: `B/6` },
-          { name: `Further Pure Mathematics`, gross: 100, total: 63, pct: `63.00%`, grade: `C/5` },
-          { name: `Physics`, gross: 100, total: 81, pct: `81.00%`, grade: `A/7` },
-          { name: `Chemistry`, gross: 150, total: 96, pct: `64.00%`, grade: `C/5` },
-          { name: `Biology`, gross: 100, total: 73, pct: `73.00%`, grade: `B/6` }
-        ]
-      },
-      {
-        rank: 11, name: `Waziha Zaman Majumder`, id: `20220403`, achieved: 337, outOf: 650, pct: 51.85, grade: `D/4`,
-        sem2AttPct: 93.81, sem2Days: 106, decDays: 8,
-        remark: `Waziha has made encouraging progress this semester, with a solid effort in Bangla. Building daily study habits in Mathematics and Chemistry will help her gain confidence and achieve stronger results next term.`,
-        subjects: [
-          { name: `English Language B`, gross: 100, total: 57, pct: `57.00%`, grade: `D/4` },
-          { name: `Bangla`, gross: 100, total: 66, pct: `66.00%`, grade: `C/5` },
-          { name: `Mathematics B`, gross: 100, total: 40, pct: `40.00%`, grade: `E/3` },
-          { name: `Physics`, gross: 100, total: 58, pct: `58.00%`, grade: `D/4` },
-          { name: `Chemistry`, gross: 150, total: 58, pct: `38.67%`, grade: `F/2` },
-          { name: `Biology`, gross: 100, total: 58, pct: `58.00%`, grade: `D/4` }
-        ]
-      }
-    ];
-
-    /* ============================================================
-       INTERACTIVE HANDLERS (Hoisted function declarations)
-       ============================================================ */
-    function setLaserState(mode) {
-      const btnArmed = document.getElementById('btn-laser-armed');
-      const btnBreach = document.getElementById('btn-laser-breach');
-      const btnBypass = document.getElementById('btn-laser-bypass');
-      [btnArmed, btnBreach, btnBypass].forEach(function (b) {
-        if (b) b.classList.remove('is-active');
-      });
-
-      const beam2 = document.getElementById('svg-laser-beam-2');
-      const obs = document.getElementById('svg-obstacle');
-      const obsTxt = document.getElementById('svg-obstacle-txt');
-      const ldr = document.getElementById('svg-ldr-reading');
-      const mcuState = document.getElementById('svg-mcu-state');
-      const alertTxt = document.getElementById('svg-alert-txt');
-      const alertBox = document.getElementById('svg-alert-box');
-      const log = document.getElementById('laser-serial-log');
-
-      if (mode === 'armed') {
-        if (btnArmed) btnArmed.classList.add('is-active');
-        if (beam2) beam2.setAttribute('opacity', '1');
-        if (obs) obs.setAttribute('opacity', '0');
-        if (obsTxt) obsTxt.setAttribute('opacity', '0');
-        if (ldr) { ldr.textContent = `ADC: 920 (LOCK)`; ldr.setAttribute('fill', 'var(--tertiary)'); }
-        if (mcuState) { mcuState.textContent = `STATE: MONITORING`; mcuState.setAttribute('fill', 'var(--primary)'); }
-        if (alertTxt) { alertTxt.textContent = `BUZZER: IDLE`; alertTxt.setAttribute('fill', 'var(--tertiary)'); }
-        if (alertBox) alertBox.setAttribute('stroke', 'var(--outline)');
-        if (log) log.innerHTML = `<span class="data-label">Serial Event Monitor</span><span>[08:00:01] TX_LASER=HIGH · ADC_LDR=920 · THRESHOLD=500 · STATUS=SECURE_LOCKED</span>`;
-      } else if (mode === 'breach') {
-        if (btnBreach) btnBreach.classList.add('is-active');
-        if (beam2) beam2.setAttribute('opacity', '0.18');
-        if (obs) obs.setAttribute('opacity', '1');
-        if (obsTxt) obsTxt.setAttribute('opacity', '1');
-        if (ldr) { ldr.textContent = `ADC: 112 (DROP!)`; ldr.setAttribute('fill', 'var(--error)'); }
-        if (mcuState) { mcuState.textContent = `STATE: INTRUSION`; mcuState.setAttribute('fill', 'var(--error)'); }
-        if (alertTxt) { alertTxt.textContent = `ALARM: ACTIVE`; alertTxt.setAttribute('fill', 'var(--error)'); }
-        if (alertBox) alertBox.setAttribute('stroke', 'var(--error)');
-        if (log) log.innerHTML = `<span class="data-label">Serial Event Monitor</span><span style="color: var(--error);">[08:14:37] ALERT: BEAM_INTERRUPTED · ADC_LDR=112 &lt; 500 · RELAY=TRIGGERED · ACCESS_ALERT_LOGGED</span>`;
-      } else {
-        if (btnBypass) btnBypass.classList.add('is-active');
-        if (beam2) beam2.setAttribute('opacity', '0.45');
-        if (obs) obs.setAttribute('opacity', '0');
-        if (obsTxt) obsTxt.setAttribute('opacity', '0');
-        if (ldr) { ldr.textContent = `ADC: BYPASSED`; ldr.setAttribute('fill', 'var(--data-3)'); }
-        if (mcuState) { mcuState.textContent = `STATE: AUTH_PASS`; mcuState.setAttribute('fill', 'var(--data-3)'); }
-        if (alertTxt) { alertTxt.textContent = `ENTRY: GRANTED`; alertTxt.setAttribute('fill', 'var(--tertiary)'); }
-        if (alertBox) alertBox.setAttribute('stroke', 'var(--tertiary)');
-        if (log) log.innerHTML = `<span class="data-label">Serial Event Monitor</span><span style="color: var(--data-3);">[08:16:02] AUTH_KEY_VALID · INTERRUPT_MASKED(15s) · ENTRY_GRANTED · AUTO_REARM_READY</span>`;
-      }
-    }
-
-    function setWebApp(key) {
-      const btnCls = document.getElementById('btn-app-classroom');
-      const btnLib = document.getElementById('btn-app-library');
-      const btnCom = document.getElementById('btn-app-commerce');
-      [btnCls, btnLib, btnCom].forEach(function (b) {
-        if (b) b.classList.remove('is-active');
-      });
-
-      const activeBtn = key === 'classroom' ? btnCls : (key === 'library' ? btnLib : btnCom);
-      if (activeBtn) activeBtn.classList.add('is-active');
-
-      const data = WEB_APPS[key];
-      const container = document.getElementById('webapp-inspector-body');
-      const noteEl = document.getElementById('webapp-workflow-note');
-      if (!data || !container) return;
-
-      container.innerHTML = data.tables.map(function (tbl) {
-        const items = tbl.fields.map(function (f) { return `<li>${f}</li>`; }).join('');
-        return `<div class="schema-box"><h4>${tbl.name}</h4><ul class="schema-fields">${items}</ul></div>`;
-      }).join('');
-
-      if (noteEl) {
-        noteEl.innerHTML = `<span class="data-label">Architecture &amp; Role</span><p>${data.note}</p>`;
-      }
-    }
 
     function filterSkills(category) {
-      const btns = ['filter-all', 'filter-tech', 'filter-edtech', 'filter-curriculum'];
-      btns.forEach(function (id) {
-        const b = document.getElementById(id);
-        if (b) b.classList.remove('is-active');
+      ['all', 'tech', 'edtech', 'curriculum'].forEach((c) => {
+        const btn = document.getElementById(`filter-${c}`);
+        if (btn) btn.classList.toggle('is-active', c === category);
       });
-      const activeId = category === 'all' ? 'filter-all' : 'filter-' + category;
-      const activeBtn = document.getElementById(activeId);
-      if (activeBtn) activeBtn.classList.add('is-active');
-
-      const groups = document.querySelectorAll('.skill-group');
-      groups.forEach(function (g) {
-        if (category === 'all' || g.dataset.category === category) {
-          g.classList.remove('is-hidden');
-        } else {
-          g.classList.add('is-hidden');
-        }
+      document.querySelectorAll('.skill-group').forEach((grp) => {
+        const match = category === 'all' || grp.getAttribute('data-category') === category;
+        grp.classList.toggle('is-hidden', !match);
       });
     }
 
-    function selectSkill(key, btnEl) {
-      const allBadges = document.querySelectorAll('.skill-badge');
-      allBadges.forEach(function (b) { b.classList.remove('is-selected'); });
-      if (btnEl) btnEl.classList.add('is-selected');
-
-      const info = SKILLS_DATA[key];
-      if (!info) return;
+    function selectSkill(key, el) {
+      const data = SKILLS_DATA[key];
+      if (!data) return;
+      document.querySelectorAll('.skill-badge').forEach((b) => b.classList.remove('is-selected'));
+      if (el) el.classList.add('is-selected');
 
       const catEl = document.getElementById('skill-insp-cat');
       const titleEl = document.getElementById('skill-insp-title');
       const descEl = document.getElementById('skill-insp-desc');
       const evEl = document.getElementById('skill-insp-evidence');
       const focusEl = document.getElementById('skill-insp-focus');
-
-      if (catEl) catEl.textContent = info.cat;
-      if (titleEl) titleEl.textContent = info.title;
-      if (descEl) descEl.textContent = info.desc;
-      if (evEl) evEl.textContent = info.evidence;
-      if (focusEl) focusEl.textContent = info.focus;
+      if (catEl) catEl.textContent = data.cat;
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (evEl) evEl.textContent = data.evidence;
+      if (focusEl) focusEl.textContent = data.focus;
     }
 
-    function selectTimeline(index) {
-      for (let i = 0; i < TIMELINE_DATA.length; i++) {
-        const btn = document.getElementById('tl-btn-' + i);
-        if (btn) {
-          if (i === index) btn.classList.add('is-active');
-          else btn.classList.remove('is-active');
-        }
+    // =========================================================================
+    // 5. Career Timeline
+    // =========================================================================
+    const TIMELINE_DATA = [
+      {
+        period: `December 2025 – Present`,
+        role: `ICT & IGCSE Coordinator`,
+        org: `Kids Tutorial · Dhaka, Bangladesh`,
+        scope: `Academic Operations, British Council Exams & IGCSE Instruction`,
+        bullets: [
+          `Direct academic operations for Cambridge and Pearson Edexcel IGCSE programmes, monitoring pacing trackers to guarantee 100% syllabus coverage.`,
+          `Manage end-to-end British Council candidate registrations and examination logistics with zero compliance discrepancies.`,
+          `Deliver IGCSE Computer Science (4CP0) and ICT (4IT1) instruction aligned with official marking rubrics and facilitate faculty tech workshops.`,
+          `Oversee multi-device campus computer laboratories, coordinate vendor SLAs, and lead parent-teacher academic counselling sessions.`
+        ]
+      },
+      {
+        period: `July 2020 – November 2025`,
+        role: `Head of IT Department`,
+        org: `Seabreeze International School · Dhaka, Bangladesh`,
+        scope: `80+ Students · 20 Staff · 99.8% Uptime`,
+        bullets: [
+          `Led institutional IT operations, server infrastructure, and computer laboratories sustaining 99.8% system uptime.`,
+          `Spearheaded school-wide cloud migration of academic and administrative files, boosting staff workflow efficiency by 40%.`,
+          `Architected and deployed Google Classroom and Zoom remote learning environments during COVID-19, onboarding 20+ faculty with 100% continuity.`,
+          `Administered on-premise servers, user ACLs, routine security patching, and campus digital child protection protocols.`
+        ]
+      },
+      {
+        period: `March 2021 – December 2021`,
+        role: `Web Developer & Database Administrator (Part-Time)`,
+        org: `Amader Deals · Dhaka, Bangladesh`,
+        scope: `Production E-Commerce Engineering (PHP, MySQL, Python, HTML)`,
+        bullets: [
+          `Engineered and maintained commercial e-commerce web applications using PHP, MySQL, HTML, and Python.`,
+          `Optimised relational MySQL databases and indexing strategies, accelerating backend query execution speed and storefront reliability.`
+        ]
+      },
+      {
+        period: `July 2017 – June 2020`,
+        role: `Senior ICT Teacher`,
+        org: `Seabreeze International School · Dhaka, Bangladesh`,
+        scope: `Kindergarten to O-Level · 80+ Students`,
+        bullets: [
+          `Formulated and taught an integrated ICT curriculum from Kindergarten through O-Level, introducing programming logic (KTurtle, Small Basic) and productivity tools.`,
+          `Designed project-based coursework aligned with Oxford international curriculum standards and directed extracurricular STEM competitions.`
+        ]
+      },
+      {
+        period: `Graduated 2019`,
+        role: `B.Sc. in Computer Science & Engineering`,
+        org: `North South University · Dhaka, Bangladesh`,
+        scope: `Undergraduate Engineering Degree`,
+        bullets: [
+          `Completed foundational engineering training in algorithms, data structures, relational database management, software engineering, and computer architecture.`,
+          `Applied CSE engineering foundations directly to school web applications, embedded hardware prototypes, and EdTech automation.`
+        ]
       }
+    ];
 
-      const item = TIMELINE_DATA[index];
+    function selectTimeline(idx) {
+      const item = TIMELINE_DATA[idx];
+      if (!item) return;
+      for (let i = 0; i < TIMELINE_DATA.length; i++) {
+        const btn = document.getElementById(`tl-btn-${i}`);
+        if (btn) btn.classList.toggle('is-active', i === idx);
+      }
       const card = document.getElementById('timeline-detail-card');
-      if (!item || !card) return;
-
-      const listHtml = item.points.map(function (pt) {
-        return `<li>${pt}</li>`;
-      }).join('');
-
+      if (!card) return;
       card.innerHTML = `
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap: var(--space-sm); align-items:center;">
           <span class="data-label">${item.period}</span>
-          <span class="status-chip">${item.badge}</span>
+          <span class="status-chip is-cyan">${item.scope}</span>
         </div>
-        <div>
-          <h3>${item.role}</h3>
-          <p style="color: var(--primary); font-weight: 500;">${item.org}</p>
-        </div>
-        <p>${item.summary}</p>
-        <ul class="spotlight-bullets">${listHtml}</ul>
+        <h3>${item.role}</h3>
+        <div class="mono-val" style="color: var(--primary); font-size: 0.95rem;">${item.org}</div>
+        <ul class="spotlight-bullets">
+          ${item.bullets.map((b) => `<li>${b}</li>`).join('')}
+        </ul>
       `;
     }
 
+    // =========================================================================
+    // 6. EdTech Systems Explorer Data (4CP0, 4IT1, Report Cards, Attendance)
+    // =========================================================================
+    const SYLLABUS_DATA = {
+      '4CP0': {
+        label: `Pearson Edexcel 4CP0 · Computer Science (2027–2028)`,
+        dailyLessons: 37,
+        semesters: 4,
+        competitions: [
+          `Sem 1 (2027): Flowchart & Algorithm Showdown · Code Readability & Bug Hunt`,
+          `Sem 2 (2027): Binary, Hex & Compression Sprint · Logic Gates & Array Coding Challenge`,
+          `Sem 3 (2028): Network Topology & Cyber Defence Poster · Subprograms & File I/O Showcase`,
+          `Sem 4 (2028): Full Practical Mock Sprint · Computational Thinking Capstone Showcase`
+        ],
+        rows: [
+          { topic: `Topic 1`, code: `1.1`, scope: `Algorithms: flowcharts, pseudocode, trace tables, bubble/merge sort, linear/binary search`, paper: `Paper 1 & Paper 2`, coverage: `Year 1 (2027)` },
+          { topic: `Topic 1`, code: `1.2`, scope: `Decomposition and abstraction: problem analysis, sub-problems, real-world models`, paper: `Paper 1 & Paper 2`, coverage: `Year 1 (2027)` },
+          { topic: `Topic 2`, code: `2.1`, scope: `Develop code: Python/C#/Java, readability, syntax/logic/runtime errors, test plans`, paper: `Paper 1 & Paper 2`, coverage: `Year 1–2 (2027–2028)` },
+          { topic: `Topic 2`, code: `2.2`, scope: `Constructs: sequencing, selection, iteration, variable declarations, data structures`, paper: `Paper 1 & Paper 2`, coverage: `Year 1 (2027)` },
+          { topic: `Topic 2`, code: `2.3`, scope: `Data types & structures: integer, real, Boolean, char, string, records, 1D/2D arrays, scope`, paper: `Paper 1 & Paper 2`, coverage: `Year 1–2 (2027–2028)` },
+          { topic: `Topic 2`, code: `2.4`, scope: `Input/output: user input validation and reading/writing text files`, paper: `Paper 1 & Paper 2`, coverage: `Year 1–2 (2027–2028)` },
+          { topic: `Topic 2`, code: `2.5`, scope: `Operators: arithmetic (+, -, /, *, MOD, DIV), relational, and logical (AND, OR, NOT)`, paper: `Paper 1 & Paper 2`, coverage: `Year 1 (2027)` },
+          { topic: `Topic 2`, code: `2.6`, scope: `Subprograms: user-written vs library procedures and functions, parameter passing`, paper: `Paper 1 & Paper 2`, coverage: `Year 2 (2028)` },
+          { topic: `Topic 3`, code: `3.1`, scope: `Binary: unsigned & two’s complement integers, binary shifts, overflow, hexadecimal`, paper: `Paper 1 & Paper 2`, coverage: `Year 1 (2027)` },
+          { topic: `Topic 3`, code: `3.2`, scope: `Data representation: ASCII/Unicode, bitmap resolution & colour depth, sound sampling`, paper: `Paper 1 & Paper 2`, coverage: `Year 1 (2027)` },
+          { topic: `Topic 3`, code: `3.3`, scope: `Storage & compression: IEC vs denary multiples, lossless/lossy (JPEG, MP3), RLE`, paper: `Paper 1 & Paper 2`, coverage: `Year 1–2 (2027–2028)` },
+          { topic: `Topic 3`, code: `3.4`, scope: `Encryption: Pigpen, Caesar, Vigenère, and Rail Fence ciphers`, paper: `Paper 1 & Paper 2`, coverage: `Year 2 (2028)` },
+          { topic: `Topic 4`, code: `4.1`, scope: `Machines & modelling: IPO model; sequential, parallel, and multi-agent models`, paper: `Paper 1`, coverage: `Year 1 (2027)` },
+          { topic: `Topic 4`, code: `4.2`, scope: `Hardware: Von Neumann FDE cycle, CPU/RAM/ROM/cache/virtual memory, storage, embedded`, paper: `Paper 1`, coverage: `Year 1 (2027)` },
+          { topic: `Topic 4`, code: `4.3`, scope: `Logic: truth tables (AND, OR, NOT) and logic statements`, paper: `Paper 1 & Paper 2`, coverage: `Year 1–2 (2027–2028)` },
+          { topic: `Topic 4`, code: `4.4`, scope: `Software: OS functions, utility software, simulation/modelling, system vs application`, paper: `Paper 1`, coverage: `Year 1–2 (2027–2028)` },
+          { topic: `Topic 4`, code: `4.5`, scope: `Programming languages: high-level vs low-level; assemblers, compilers, interpreters`, paper: `Paper 1`, coverage: `Year 2 (2028)` },
+          { topic: `Topic 5`, code: `5.1`, scope: `Networks: LAN/WAN/PAN, client-server/P2P, TCP/IP 4-layer model, protocols, topologies`, paper: `Paper 1`, coverage: `Year 1–2 (2027–2028)` },
+          { topic: `Topic 5`, code: `5.2`, scope: `Network security: firewalls, cyber attacks (phishing, pharming, USB), pen testing`, paper: `Paper 1`, coverage: `Year 2 (2028)` },
+          { topic: `Topic 5`, code: `5.3`, scope: `Internet & WWW: IPv4/IPv6, DNS, URLs, HTTP/HTTPS, HTML, modem/router/switch/WAP`, paper: `Paper 1`, coverage: `Year 2 (2028)` },
+          { topic: `Topic 6`, code: `6.1`, scope: `Emerging trends & impact: environmental, ethical, legal (IP/licensing), quantum/AI/DNA`, paper: `Paper 1`, coverage: `Year 2 (2028)` },
+          { topic: `Practical`, code: `PA-1`, scope: `Practical Assignments: Computational Thinking & Core Programming Labs`, paper: `Paper 2`, coverage: `Year 1 (2027)` },
+          { topic: `Practical`, code: `PA-2`, scope: `Practical Assignments: Applied File I/O, Subprograms & Full Mock Papers`, paper: `Paper 2`, coverage: `Year 2 (2028)` },
+          { topic: `Exam`, code: `EXAM-S4`, scope: `Semester 4 Main Exam: Paper 1 (4CP0/01 2h/80m) & Paper 2 (4CP0/02 3h/80m)`, paper: `Paper 1 & Paper 2`, coverage: `Year 2 (2028)` }
+        ]
+      },
+      '4IT1': {
+        label: `Pearson Edexcel 4IT1 · ICT (2027–2028)`,
+        dailyLessons: 40,
+        semesters: 4,
+        competitions: [
+          `Sem 1 (2027): Hardware & Software Showdown · Network Architect Challenge`,
+          `Sem 2 (2027): Cyber Security Defenders · Practical Spreadsheet/Database Sprint`,
+          `Sem 3 (2028): Digital Ethics & Sustainability Poster · Multi-Page Web Authoring Showcase`,
+          `Sem 4 (2028): Full Practical Exam Project Challenge · ICT Practical Capstone Showcase`
+        ],
+        rows: [
+          { topic: `Topic 1`, code: `1.1`, scope: `Types of digital devices: mainframe, PC, laptop, tablet, smartphone, smart TV, navigation`, paper: `Paper 1`, coverage: `Year 1 (2027)` },
+          { topic: `Topic 1`, code: `1.2`, scope: `Features of digital devices: portability, performance, storage, UI, connectivity, energy`, paper: `Paper 1`, coverage: `Year 1 (2027)` },
+          { topic: `Topic 1`, code: `1.3`, scope: `Software: system software (OS, utilities) & application software`, paper: `Paper 1`, coverage: `Year 1 (2027)` },
+          { topic: `Topic 1`, code: `1.4`, scope: `Input & output peripherals: keyboard, scanner, sensors, biometric, monitors, printers`, paper: `Paper 1`, coverage: `Year 1 (2027)` },
+          { topic: `Topic 1`, code: `1.5`, scope: `Storage media: magnetic, optical, solid state, and storage capacity units`, paper: `Paper 1`, coverage: `Year 1 (2027)` },
+          { topic: `Topic 1`, code: `1.6`, scope: `Memory & processors: RAM, ROM, flash memory, processor speed, cores, meeting user needs`, paper: `Paper 1`, coverage: `Year 1 (2027)` },
+          { topic: `Topic 2`, code: `2.1`, scope: `Types of digital communications: device-to-device, client-server, P2P, wired/wireless`, paper: `Paper 1`, coverage: `Year 1 (2027)` },
+          { topic: `Topic 2`, code: `2.2`, scope: `Communication factors: bandwidth, latency, range, interference, security`, paper: `Paper 1`, coverage: `Year 1 (2027)` },
+          { topic: `Topic 2`, code: `2.3`, scope: `Network connection requirements: router, switch, modem, WAP, NIC, cables, ISP`, paper: `Paper 1`, coverage: `Year 1 (2027)` },
+          { topic: `Topic 2`, code: `2.4`, scope: `Benefits of LAN/P2P networks: shared peripherals, data, software, central administration`, paper: `Paper 1`, coverage: `Year 1 (2027)` },
+          { topic: `Topic 2`, code: `2.5`, scope: `Securing network data: logins, firewalls, encryption, MAC filtering, backups`, paper: `Paper 1`, coverage: `Year 1 (2027)` },
+          { topic: `Topic 3`, code: `3.1`, scope: `Risks to data & personal information: malware, phishing, pharming, identity theft`, paper: `Paper 1`, coverage: `Year 1–2 (2027–2028)` },
+          { topic: `Topic 3`, code: `3.2`, scope: `Impact of the internet on individuals: employment, leisure, health & safety`, paper: `Paper 1`, coverage: `Year 1–2 (2027–2028)` },
+          { topic: `Topic 3`, code: `3.3`, scope: `Online working from home: benefits & drawbacks for individuals and organisations`, paper: `Paper 1`, coverage: `Year 1–2 (2027–2028)` },
+          { topic: `Topic 3`, code: `3.4`, scope: `Impact on organisations: globalised operations, e-commerce, security challenges`, paper: `Paper 1`, coverage: `Year 1–2 (2027–2028)` },
+          { topic: `Topic 3`, code: `3.5`, scope: `Impact on society: digital divide, access to information, environmental impact`, paper: `Paper 1`, coverage: `Year 1–2 (2027–2028)` },
+          { topic: `Topic 3`, code: `3.6`, scope: `Online communities: social networking, forums, wikis, blogs, VLEs, e-safety`, paper: `Paper 1`, coverage: `Year 1–2 (2027–2028)` },
+          { topic: `Topic 4`, code: `4.1`, scope: `Types of online services: shopping, banking, entertainment, news, education, gov`, paper: `Paper 1`, coverage: `Year 1–2 (2027–2028)` },
+          { topic: `Topic 4`, code: `4.2`, scope: `Impact of online services on lifestyle, businesses, and high-street retail`, paper: `Paper 1`, coverage: `Year 1–2 (2027–2028)` },
+          { topic: `Topic 4`, code: `4.3`, scope: `Online transactional services: booking, payments, HTTPS, SSL/TLS, 2FA`, paper: `Paper 1`, coverage: `Year 1–2 (2027–2028)` },
+          { topic: `Topic 4`, code: `4.4`, scope: `Cloud computing: online storage, hosted applications, benefits & risks`, paper: `Paper 1`, coverage: `Year 1–2 (2027–2028)` },
+          { topic: `Topic 5`, code: `5.1`, scope: `Applying ICT: identifying user needs and selecting appropriate software tools`, paper: `Paper 1 & Paper 2`, coverage: `Year 1–2 (2027–2028)` },
+          { topic: `Topic 5`, code: `5.2`, scope: `Data & information: types, validation, verification, primary vs secondary reliability`, paper: `Paper 1 & Paper 2`, coverage: `Year 1–2 (2027–2028)` },
+          { topic: `Topic 5`, code: `5.3`, scope: `Software integration: combining Word, Excel, Access, and PowerPoint outputs`, paper: `Paper 1 & Paper 2`, coverage: `Year 2 (2028)` },
+          { topic: `Topic 5`, code: `5.4`, scope: `Evaluating ICT solutions: fitness for purpose, accuracy, usability, audience`, paper: `Paper 1 & Paper 2`, coverage: `Year 2 (2028)` },
+          { topic: `Topic 6`, code: `6.1`, scope: `Word processing: layout, styles, mail merge, tables, headers/footers, proofing`, paper: `Paper 2`, coverage: `Year 1–2 (2027–2028)` },
+          { topic: `Topic 6`, code: `6.2`, scope: `Graphics: creating/editing vector & bitmap graphics, cropping, layering, formats`, paper: `Paper 2`, coverage: `Year 1–2 (2027–2028)` },
+          { topic: `Topic 6`, code: `6.3`, scope: `Presentation: slide master, consistency, transitions, animations, speaker notes`, paper: `Paper 2`, coverage: `Year 1–2 (2027–2028)` },
+          { topic: `Topic 6`, code: `6.4`, scope: `Web authoring: HTML structure, hyperlinks, tables, images, CSS styling, navigation`, paper: `Paper 2`, coverage: `Year 2 (2028)` },
+          { topic: `Topic 6`, code: `6.5`, scope: `Spreadsheet: SUM, AVERAGE, IF, VLOOKUP, COUNTIF, charts, modelling`, paper: `Paper 2`, coverage: `Year 1–2 (2027–2028)` },
+          { topic: `Topic 6`, code: `6.6`, scope: `Database management: tables, primary/foreign keys, relationships, queries, reports`, paper: `Paper 2`, coverage: `Year 2 (2028)` },
+          { topic: `Topic 6`, code: `6.7`, scope: `File management: folder structures, naming conventions, compression, backups`, paper: `Paper 2`, coverage: `Year 1–2 (2027–2028)` },
+          { topic: `Practical`, code: `PA-1`, scope: `Practical Assignments: Integrated Paper 2 Lab Tasks (Word, Excel, Graphics, Slides)`, paper: `Paper 2`, coverage: `Year 1 (2027)` },
+          { topic: `Practical`, code: `PA-2`, scope: `Practical Assignments: Integrated Paper 2 Lab Tasks (Database, Web, Past Papers)`, paper: `Paper 2`, coverage: `Year 2 (2028)` },
+          { topic: `Exam`, code: `EXAM-S4`, scope: `Semester 4 Main Exam: Paper 1 Written & Paper 2 Practical`, paper: `Paper 1 & Paper 2`, coverage: `Year 2 (2028)` }
+        ]
+      }
+    };
+
+    const REPORT_CARDS = [
+      {
+        name: `Shaiyan Usman Ahmad`,
+        roll: `2015PG13`,
+        rank: 1,
+        achieved: 661,
+        outOf: 750,
+        pct: 88.13,
+        grade: `A/7*`,
+        attendance: `100.00% (113 / 113)`,
+        remark: `Shaiyan has once again led the class with an outstanding performance, excelling in Mathematics B, Chemistry, and Bangla. With a little extra polish in English Language B, he can achieve even more next term—keep aiming high!`,
+        subjects: [
+          { sub: `English Language B`, p1: `78`, p2: `-`, total: `78/100`, pct: `78.00%`, grade: `B/6` },
+          { sub: `Bangla`, p1: `90`, p2: `-`, total: `90/100`, pct: `90.00%`, grade: `A*/9` },
+          { sub: `Mathematics B`, p1: `39`, p2: `57`, total: `96/100`, pct: `96.00%`, grade: `A*/9` },
+          { sub: `Further Pure Mathematics`, p1: `52`, p2: `32`, total: `84/100`, pct: `84.00%`, grade: `A/7` },
+          { sub: `Physics`, p1: `36`, p2: `50`, total: `86/100`, pct: `86.00%`, grade: `A/7*` },
+          { sub: `Chemistry`, p1: `83`, p2: `55`, total: `138/150`, pct: `92.00%`, grade: `A*/9` },
+          { sub: `Biology`, p1: `56`, p2: `33`, total: `89/100`, pct: `89.00%`, grade: `A/7*` }
+        ]
+      },
+      {
+        name: `Taif Abdullah`,
+        roll: `20220401`,
+        rank: 4,
+        achieved: 622,
+        outOf: 750,
+        pct: 82.93,
+        grade: `A/7*`,
+        attendance: `100.00% (113 / 113)`,
+        remark: `Taif has made wonderful progress this semester, climbing in class rank with a strong showing in Biology. Building on this momentum in Mathematics and English will take his results even higher.`,
+        subjects: [
+          { sub: `English Language B`, p1: `75`, p2: `-`, total: `75/100`, pct: `75.00%`, grade: `B/6` },
+          { sub: `Bangla`, p1: `85`, p2: `-`, total: `85/100`, pct: `85.00%`, grade: `A/7*` },
+          { sub: `Mathematics B`, p1: `32`, p2: `46`, total: `78/100`, pct: `78.00%`, grade: `B/6` },
+          { sub: `Further Pure Mathematics`, p1: `42`, p2: `36`, total: `78/100`, pct: `78.00%`, grade: `B/6` },
+          { sub: `Physics`, p1: `33`, p2: `53`, total: `86/100`, pct: `86.00%`, grade: `A/7*` },
+          { sub: `Chemistry`, p1: `76`, p2: `54`, total: `130/150`, pct: `86.67%`, grade: `A/7*` },
+          { sub: `Biology`, p1: `56`, p2: `34`, total: `90/100`, pct: `90.00%`, grade: `A*/9` }
+        ]
+      },
+      {
+        name: `Affan Bin Akbar`,
+        roll: `2018K202`,
+        rank: 6,
+        achieved: 617,
+        outOf: 750,
+        pct: 82.27,
+        grade: `A/7`,
+        attendance: `100.00% (113 / 113)`,
+        remark: `Affan has maintained great consistency, standing out particularly in Economics and Chemistry. With targeted practice in Further Pure Mathematics, he has every potential to reach the top tier next semester.`,
+        subjects: [
+          { sub: `English Language B`, p1: `71`, p2: `-`, total: `71/100`, pct: `71.00%`, grade: `B/6` },
+          { sub: `Bangla`, p1: `83`, p2: `-`, total: `83/100`, pct: `83.00%`, grade: `A/7` },
+          { sub: `Mathematics B`, p1: `34`, p2: `41`, total: `75/100`, pct: `75.00%`, grade: `B/6` },
+          { sub: `Further Pure Mathematics`, p1: `40`, p2: `29`, total: `69/100`, pct: `69.00%`, grade: `C/5` },
+          { sub: `Physics`, p1: `37`, p2: `50`, total: `87/100`, pct: `87.00%`, grade: `A/7` },
+          { sub: `Chemistry`, p1: `81`, p2: `54`, total: `135/150`, pct: `90.00%`, grade: `A*/9` },
+          { sub: `Economics`, p1: `97`, p2: `-`, total: `97/100`, pct: `97.00%`, grade: `A*/9` }
+        ]
+      },
+      {
+        name: `Aayan Ahsan`,
+        roll: `2016NS01`,
+        rank: 5,
+        achieved: 617,
+        outOf: 750,
+        pct: 82.27,
+        grade: `A/7*`,
+        attendance: `100.00% (113 / 113)`,
+        remark: `Aayan has shown solid dedication this semester, with strong results in Economics, Mathematics, and the sciences. Giving a little extra attention to English Language B and Bangla will help him achieve an even stronger all-around finish.`,
+        subjects: [
+          { sub: `Semester 2 Aggregate (750 Gross)`, p1: `-`, p2: `-`, total: `617/750`, pct: `82.27%`, grade: `A/7*` }
+        ]
+      },
+      {
+        name: `Shafin Rahman`,
+        roll: `2015PG04`,
+        rank: 7,
+        achieved: 614,
+        outOf: 750,
+        pct: 81.87,
+        grade: `A/7`,
+        attendance: `97.35% (110 / 113)`,
+        remark: `Shafin has delivered a well-balanced performance across all science and math subjects, especially in Mathematics B. A little extra focus on English Language B will elevate his overall standing even further.`,
+        subjects: [
+          { sub: `English Language B`, p1: `68`, p2: `-`, total: `68/100`, pct: `68.00%`, grade: `C/5` },
+          { sub: `Bangla`, p1: `81`, p2: `-`, total: `81/100`, pct: `81.00%`, grade: `A/7` },
+          { sub: `Mathematics B`, p1: `40`, p2: `50`, total: `90/100`, pct: `90.00%`, grade: `A*/9` },
+          { sub: `Further Pure Mathematics`, p1: `44`, p2: `40`, total: `84/100`, pct: `84.00%`, grade: `A/7` },
+          { sub: `Physics`, p1: `35`, p2: `49`, total: `84/100`, pct: `84.00%`, grade: `A/7` },
+          { sub: `Chemistry`, p1: `76`, p2: `50`, total: `126/150`, pct: `84.00%`, grade: `A/7` },
+          { sub: `Biology`, p1: `53`, p2: `28`, total: `81/100`, pct: `81.00%`, grade: `A/7` }
+        ]
+      },
+      {
+        name: `Shah Amanat Farhad Shaan`,
+        roll: `2015PG15`,
+        rank: 2,
+        achieved: 690,
+        outOf: 850,
+        pct: 81.18,
+        grade: `A/7*`,
+        attendance: `93.81% (106 / 113)`,
+        remark: `Shaan has delivered a commendable performance this semester, excelling in Economics, Biology, and Physics. Focusing a bit more on Further Pure Mathematics will help him reach even greater heights.`,
+        subjects: [
+          { sub: `English Language B`, p1: `75`, p2: `-`, total: `75/100`, pct: `75.00%`, grade: `B/6` },
+          { sub: `Bangla`, p1: `85`, p2: `-`, total: `85/100`, pct: `85.00%`, grade: `A/7*` },
+          { sub: `Mathematics B`, p1: `32`, p2: `46`, total: `78/100`, pct: `78.00%`, grade: `B/6` },
+          { sub: `Further Pure Mathematics`, p1: `42`, p2: `22`, total: `64/100`, pct: `64.00%`, grade: `C/5` },
+          { sub: `Physics`, p1: `35`, p2: `51`, total: `86/100`, pct: `86.00%`, grade: `A/7*` },
+          { sub: `Chemistry`, p1: `75`, p2: `50`, total: `125/150`, pct: `83.33%`, grade: `A/7*` },
+          { sub: `Biology`, p1: `54`, p2: `33`, total: `87/100`, pct: `87.00%`, grade: `A/7*` },
+          { sub: `Economics`, p1: `90`, p2: `-`, total: `90/100`, pct: `90.00%`, grade: `A*/9` }
+        ]
+      },
+      {
+        name: `Barakatul Islam Pranta`,
+        roll: `2016NS02`,
+        rank: 3,
+        achieved: 645,
+        outOf: 850,
+        pct: 75.88,
+        grade: `B/6`,
+        attendance: `95.58% (108 / 113)`,
+        remark: `Barakatul has shown impressive consistency across Physics, Mathematics B, Bangla, and Economics. Strengthening English Language B will take his performance even further—keep up the great work!`,
+        subjects: [
+          { sub: `English Language B`, p1: `74`, p2: `-`, total: `74/100`, pct: `74.00%`, grade: `B/6` },
+          { sub: `Bangla`, p1: `88`, p2: `-`, total: `88/100`, pct: `88.00%`, grade: `A/7*` },
+          { sub: `Mathematics B`, p1: `38`, p2: `51`, total: `89/100`, pct: `89.00%`, grade: `A/7*` },
+          { sub: `Further Pure Mathematics`, p1: `45`, p2: `35`, total: `80/100`, pct: `80.00%`, grade: `A/7` },
+          { sub: `Physics`, p1: `37`, p2: `56`, total: `93/100`, pct: `93.00%`, grade: `A*/9` },
+          { sub: `Chemistry`, p1: `77`, p2: `54`, total: `131/150`, pct: `87.33%`, grade: `A/7*` },
+          { sub: `Economics`, p1: `90`, p2: `-`, total: `90/100`, pct: `90.00%`, grade: `A*/9` }
+        ]
+      },
+      {
+        name: `Syed Towfik Hasan Sowad`,
+        roll: `20190109`,
+        rank: 9,
+        achieved: 501,
+        outOf: 750,
+        pct: 66.80,
+        grade: `C/5`,
+        attendance: `100.00% (113 / 113)`,
+        remark: `Towfik has shown encouraging improvement this semester, particularly in Biology and Physics. Focusing regularly on Mathematics B and Further Pure Mathematics will help him turn his hard work into even better results.`,
+        subjects: [
+          { sub: `English Language B`, p1: `68`, p2: `-`, total: `68/100`, pct: `68.00%`, grade: `C/5` },
+          { sub: `Bangla`, p1: `75`, p2: `-`, total: `75/100`, pct: `75.00%`, grade: `B/6` },
+          { sub: `Mathematics B`, p1: `24`, p2: `30`, total: `54/100`, pct: `54.00%`, grade: `D/4` },
+          { sub: `Further Pure Mathematics`, p1: `22`, p2: `9`, total: `31/100`, pct: `31.00%`, grade: `F/2` },
+          { sub: `Physics`, p1: `32`, p2: `50`, total: `82/100`, pct: `82.00%`, grade: `A/7*` },
+          { sub: `Chemistry`, p1: `69`, p2: `35`, total: `104/150`, pct: `69.33%`, grade: `C/5` },
+          { sub: `Biology`, p1: `54`, p2: `33`, total: `87/100`, pct: `87.00%`, grade: `A/7*` }
+        ]
+      },
+      {
+        name: `Anisha Nawar Iqbal`,
+        roll: `20210301`,
+        rank: 10,
+        achieved: 556,
+        outOf: 850,
+        pct: 65.41,
+        grade: `C/5`,
+        attendance: `100.00% (113 / 113)`,
+        remark: `Anisha has shone brightly in Bangla and Economics this semester. With dedicated practice in Further Pure Mathematics and Physics, she has the talent to bounce back strongly in upcoming exams.`,
+        subjects: [
+          { sub: `Semester 2 Aggregate (850 Gross)`, p1: `-`, p2: `-`, total: `556/850`, pct: `65.41%`, grade: `C/5` }
+        ]
+      },
+      {
+        name: `Raiyan Chowdhury`,
+        roll: `2016NS08`,
+        rank: 8,
+        achieved: 517,
+        outOf: 850,
+        pct: 60.82,
+        grade: `C/5`,
+        attendance: `100.00% (113 / 113)`,
+        remark: `Raiyan has shown commendable commitment, performing well in Physics and Bangla. With steady practice in English Language B, Chemistry, and Further Pure Mathematics, he can make strong progress in upcoming exams.`,
+        subjects: [
+          { sub: `Semester 2 Aggregate (850 Gross)`, p1: `-`, p2: `-`, total: `517/850`, pct: `60.82%`, grade: `C/5` }
+        ]
+      },
+      {
+        name: `Waziha Zaman Majumder`,
+        roll: `20220403`,
+        rank: 11,
+        achieved: 337,
+        outOf: 650,
+        pct: 51.85,
+        grade: `D/4`,
+        attendance: `93.81% (106 / 113)`,
+        remark: `Waziha has made encouraging progress this semester, with a solid effort in Bangla. Building daily study habits in Mathematics and Chemistry will help her gain confidence and achieve stronger results next term.`,
+        subjects: [
+          { sub: `English Language B`, p1: `57`, p2: `-`, total: `57/100`, pct: `57.00%`, grade: `D/4` },
+          { sub: `Bangla`, p1: `66`, p2: `-`, total: `66/100`, pct: `66.00%`, grade: `C/5` },
+          { sub: `Mathematics B`, p1: `20`, p2: `20`, total: `40/100`, pct: `40.00%`, grade: `E/3` },
+          { sub: `Physics`, p1: `20`, p2: `38`, total: `58/100`, pct: `58.00%`, grade: `D/4` },
+          { sub: `Chemistry`, p1: `43`, p2: `15`, total: `58/150`, pct: `38.67%`, grade: `F/2` },
+          { sub: `Biology`, p1: `38`, p2: `20`, total: `58/100`, pct: `58.00%`, grade: `D/4` }
+        ]
+      }
+    ];
+
+    const ATTENDANCE_DATA = [
+      { name: `Aayan Ahsan`, id: `2016NS01`, status: `Active`, feb: `8 / 8 (100.0%)`, sem2Days: 113, sem2Pct: 100.00 },
+      { name: `Affan Bin Akbar`, id: `2018K202`, status: `Active`, feb: `8 / 8 (100.0%)`, sem2Days: 113, sem2Pct: 100.00 },
+      { name: `Anisha Nawar Iqbal`, id: `20210301`, status: `Active`, feb: `8 / 8 (100.0%)`, sem2Days: 113, sem2Pct: 100.00 },
+      { name: `Barakatul Islam Pranta`, id: `2016NS02`, status: `Active`, feb: `8 / 8 (100.0%)`, sem2Days: 108, sem2Pct: 95.58 },
+      { name: `Raiyan Chowdhury`, id: `2016NS08`, status: `Active`, feb: `8 / 8 (100.0%)`, sem2Days: 113, sem2Pct: 100.00 },
+      { name: `Shafin Rahman`, id: `2015PG04`, status: `Active`, feb: `8 / 8 (100.0%)`, sem2Days: 110, sem2Pct: 97.35 },
+      { name: `Shah Amanat Farhad Shaan`, id: `2015PG15`, status: `Active`, feb: `8 / 8 (100.0%)`, sem2Days: 106, sem2Pct: 93.81 },
+      { name: `Shaiyan Usman Ahmad`, id: `2015PG13`, status: `Active`, feb: `8 / 8 (100.0%)`, sem2Days: 113, sem2Pct: 100.00 },
+      { name: `Syed Towfik Hasan Sowad`, id: `20190109`, status: `Active`, feb: `8 / 8 (100.0%)`, sem2Days: 113, sem2Pct: 100.00 },
+      { name: `Taif Abdullah`, id: `20220401`, status: `Active`, feb: `8 / 8 (100.0%)`, sem2Days: 113, sem2Pct: 100.00 },
+      { name: `Waziha Zaman Majumder`, id: `20220403`, status: `Active`, feb: `8 / 8 (100.0%)`, sem2Days: 106, sem2Pct: 93.81 }
+    ];
+
     function switchEdtechSystem(sys) {
-      const tabs = {
-        syllabus: { btn: 'sys-tab-syllabus', view: 'view-syllabus', tag: `2027–2028 Edexcel Specification` },
-        reports: { btn: 'sys-tab-reports', view: 'view-reports', tag: `Class VIII • 8 Electron • Sem 2, 2026` },
-        attendance: { btn: 'sys-tab-attendance', view: 'view-attendance', tag: `Executive Attendance Log • 2026` }
-      };
-
-      Object.keys(tabs).forEach(function (k) {
-        const b = document.getElementById(tabs[k].btn);
-        const v = document.getElementById(tabs[k].view);
-        if (b) b.classList.remove('is-active');
-        if (v) v.classList.remove('is-active');
+      ['syllabus', 'reports', 'attendance'].forEach((id) => {
+        const tab = document.getElementById(`sys-tab-${id}`);
+        const view = document.getElementById(`view-${id}`);
+        if (tab) tab.classList.toggle('is-active', id === sys);
+        if (view) view.classList.toggle('is-active', id === sys);
       });
-
-      const active = tabs[sys];
-      if (!active) return;
-      const ab = document.getElementById(active.btn);
-      const av = document.getElementById(active.view);
       const tag = document.getElementById('sys-active-tag');
-      if (ab) ab.classList.add('is-active');
-      if (av) av.classList.add('is-active');
-      if (tag) tag.textContent = active.tag;
+      if (tag) {
+        if (sys === 'syllabus') tag.textContent = `2027–2028 Edexcel Specification`;
+        else if (sys === 'reports') tag.textContent = `Class VIII (8 Electron) · Sem 2, 2026`;
+        else tag.textContent = `113 Working Days · 11 Active Students`;
+      }
     }
 
     function renderSyllabusView() {
-      const subjEl = document.getElementById('syl-subject');
-      const yearEl = document.getElementById('syl-year');
-      const paperEl = document.getElementById('syl-paper');
-      if (!subjEl || !yearEl || !paperEl) return;
+      const subSel = document.getElementById('syl-subject');
+      const yrSel = document.getElementById('syl-year');
+      const papSel = document.getElementById('syl-paper');
+      const kpisEl = document.getElementById('syl-kpis');
+      const tbodyEl = document.getElementById('syl-tbody');
+      const compEl = document.getElementById('syl-competitions');
+      if (!subSel || !yrSel || !papSel || !kpisEl || !tbodyEl || !compEl) return;
 
-      const data = SYLLABUS_DATA[subjEl.value];
-      if (!data) return;
+      const subKey = subSel.value;
+      const yrVal = yrSel.value;
+      const papVal = papSel.value;
+      const dataset = SYLLABUS_DATA[subKey];
+      if (!dataset) return;
 
-      const yFilter = yearEl.value;
-      const pFilter = paperEl.value;
-
-      const rows = data.subtopics.filter(function (row) {
-        const matchYear = yFilter === 'ALL' || row.cov === yFilter;
-        const matchPaper = pFilter === 'ALL' || row.paper === pFilter;
-        return matchYear && matchPaper;
+      const filtered = dataset.rows.filter((r) => {
+        const yrOk = yrVal === 'ALL' || r.coverage === yrVal;
+        const papOk = papVal === 'ALL' || r.paper === papVal;
+        return yrOk && papOk;
       });
 
-      const kpiEl = document.getElementById('syl-kpis');
-      if (kpiEl) {
-        kpiEl.innerHTML = `
-          <div class="well">
-            <span class="data-label">Specification</span>
-            <div class="metric-value" style="font-size: 1.35rem;">${subjEl.value}</div>
-            <span class="metric-delta">${data.papers}</span>
-          </div>
-          <div class="well">
-            <span class="data-label">Daily TP Lessons</span>
-            <div class="metric-value" style="font-size: 1.35rem;">${data.dailyLessons}</div>
-            <span class="metric-delta">Across Semesters 1–4</span>
-          </div>
-          <div class="well">
-            <span class="data-label">Filtered Subtopics</span>
-            <div class="metric-value" style="font-size: 1.35rem;">${rows.length}</div>
-            <span class="metric-delta">Of ${data.subtopics.length} Core Rows</span>
-          </div>
-          <div class="well">
-            <span class="data-label">Auto-Check Tracker</span>
-            <div class="metric-value" style="font-size: 1.15rem; color: var(--primary);">${data.autoChecks}</div>
-            <span class="metric-delta">Syllabus Tab Verified</span>
-          </div>
-        `;
-      }
+      kpisEl.innerHTML = `
+        <div class="well">
+          <span class="data-label">Specification</span>
+          <div class="metric-value">${subKey}</div>
+          <span class="metric-delta">Pearson Edexcel IGCSE</span>
+        </div>
+        <div class="well">
+          <span class="data-label">Filtered Subtopics</span>
+          <div class="metric-value">${filtered.length}</div>
+          <span class="metric-delta">of ${dataset.rows.length} syllabus units</span>
+        </div>
+        <div class="well">
+          <span class="data-label">Daily TP Sessions</span>
+          <div class="metric-value">${dataset.dailyLessons}</div>
+          <span class="metric-delta">Across 4 Semesters</span>
+        </div>
+        <div class="well">
+          <span class="data-label">Auto-Check Rules</span>
+          <div class="metric-value">7</div>
+          <span class="metric-delta">Cross-tab TP validation</span>
+        </div>
+      `;
 
-      const tbody = document.getElementById('syl-tbody');
-      if (tbody) {
-        if (rows.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="5" style="color: var(--on-surface-variant);">No subtopics match both filters. Select "All Coverage" or "All Paper Areas" to broaden view.</td></tr>`;
-        } else {
-          tbody.innerHTML = rows.map(function (r) {
-            return `<tr>
-              <td class="mono-val">${r.topic}</td>
-              <td class="mono-val" style="color: var(--primary);">${r.code}</td>
-              <td>${r.desc}</td>
-              <td><span class="status-chip is-cyan">${r.paper}</span></td>
-              <td class="mono-val">${r.cov}</td>
-            </tr>`;
-          }).join('');
-        }
-      }
+      tbodyEl.innerHTML = filtered.length
+        ? filtered.map((r) => `
+          <tr>
+            <td class="mono-val">${r.topic}</td>
+            <td class="mono-val" style="color: var(--primary);">${r.code}</td>
+            <td>${r.scope}</td>
+            <td><span class="status-chip is-cyan">${r.paper}</span></td>
+            <td class="mono-val">${r.coverage}</td>
+          </tr>
+        `).join('')
+        : `<tr><td colspan="5" style="color: var(--on-surface-variant);">No subtopics match the active filter combination. Adjust Coverage Window or Paper Area above.</td></tr>`;
 
-      const compEl = document.getElementById('syl-competitions');
-      if (compEl) {
-        compEl.innerHTML = `<span class="data-label">Back-of-the-Wall &amp; Semester Competitions</span><p>${data.competitions}</p>`;
-      }
+      compEl.innerHTML = `
+        <span class="data-label">Back-of-the-Wall &amp; Semester Competitions (${subKey})</span>
+        <ul class="spotlight-bullets" style="margin-top: var(--space-sm);">
+          ${dataset.competitions.map((c) => `<li>${c}</li>`).join('')}
+        </ul>
+      `;
+    }
+
+    function populateReportDropdown() {
+      const sel = document.getElementById('rc-student-select');
+      if (!sel) return;
+      sel.innerHTML = REPORT_CARDS.map((s, idx) =>
+        `<option value="${idx}">${s.name} (${s.roll}) — ${s.pct.toFixed(2)}% · ${s.grade}</option>`
+      ).join('');
     }
 
     function renderReportCard() {
       const sel = document.getElementById('rc-student-select');
       const cardEl = document.getElementById('rc-card-preview');
       const chartEl = document.getElementById('rc-cohort-chart');
-      if (!sel || !cardEl) return;
+      if (!sel || !cardEl || !chartEl) return;
 
-      const idx = parseInt(sel.value, 10);
-      const st = STUDENTS_DATA[idx] || STUDENTS_DATA[0];
-
-      const subRows = st.subjects.map(function (s) {
-        return `<tr>
-          <td>${s.name}</td>
-          <td class="num">${s.gross}</td>
-          <td class="num">${s.total}</td>
-          <td class="num">${s.pct}</td>
-          <td class="num" style="color: var(--tertiary);">${s.grade}</td>
-        </tr>`;
-      }).join('');
+      const idx = parseInt(sel.value, 10) || 0;
+      const st = REPORT_CARDS[idx] || REPORT_CARDS[0];
 
       cardEl.innerHTML = `
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap: var(--space-sm); align-items:start;">
           <div>
-            <span class="data-label">Roll ${st.id} · Class 8 Electron · Sem 2 (2026)</span>
-            <h3>${st.name}</h3>
+            <span class="data-label">Student Academic Report Card · Class VIII (8 Electron)</span>
+            <h3 style="margin-top: var(--space-xs);">${st.name}</h3>
+            <div class="mono-val" style="color: var(--on-surface-variant); font-size: var(--label-size);">Roll: ${st.roll} · Position: #${st.rank} · Attendance: ${st.attendance}</div>
           </div>
-          <span class="status-chip">Class Rank #${st.rank} · ${st.pct.toFixed(2)}% (${st.grade})</span>
+          <div style="text-align:right;">
+            <span class="status-chip">${st.achieved}/${st.outOf} · ${st.pct.toFixed(2)}% (${st.grade})</span>
+          </div>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Subject</th>
-                <th class="num">Gross</th>
+                <th class="num">P1</th>
+                <th class="num">P2</th>
                 <th class="num">Total</th>
                 <th class="num">%</th>
                 <th class="num">Grade</th>
               </tr>
             </thead>
-            <tbody>${subRows}</tbody>
-            <tfoot>
-              <tr>
-                <th>Overall Total</th>
-                <th class="num">${st.outOf}</th>
-                <th class="num">${st.achieved}</th>
-                <th class="num">${st.pct.toFixed(2)}%</th>
-                <th class="num">${st.grade}</th>
-              </tr>
-            </tfoot>
+            <tbody>
+              ${st.subjects.map((sub) => `
+                <tr>
+                  <td>${sub.sub}</td>
+                  <td class="num">${sub.p1}</td>
+                  <td class="num">${sub.p2}</td>
+                  <td class="num">${sub.total}</td>
+                  <td class="num">${sub.pct}</td>
+                  <td class="num"><span class="status-chip is-cyan">${sub.grade}</span></td>
+                </tr>
+              `).join('')}
+            </tbody>
           </table>
         </div>
-        <div style="display: grid; gap: var(--space-xs);">
-          <span class="data-label">Teacher's Remarks &amp; Attendance (${st.sem2Days}/113 Days · ${st.sem2AttPct.toFixed(2)}%)</span>
-          <p>${st.remark}</p>
+        <div class="panel" style="padding: var(--space-md);">
+          <span class="data-label">Teacher’s Remarks</span>
+          <p style="margin-top: var(--space-xs);">${st.remark}</p>
         </div>
       `;
 
-      if (chartEl) {
-        const sorted = STUDENTS_DATA.slice().sort(function (a, b) { return b.pct - a.pct; });
-        const barRows = sorted.map(function (item, i) {
-          const y = 16 + i * 24;
-          const barW = Math.round((item.pct / 100) * 230);
-          const isCurrent = item.id === st.id;
-          const fill = isCurrent ? 'var(--primary)' : 'var(--data-context)';
-          const textFill = isCurrent ? 'var(--primary)' : 'var(--on-surface-variant)';
-          const shortName = item.name.split(' ').slice(0, 2).join(' ');
-          return `
-            <g>
-              <text x="4" y="${y + 11}" fill="${textFill}" font-family="Geist Mono, monospace" font-size="10">${shortName}</text>
-              <rect x="135" y="${y}" width="${barW}" height="14" rx="3" fill="${fill}" />
-              <text x="${142 + barW}" y="${y + 11}" fill="${textFill}" font-family="Geist Mono, monospace" font-size="10">${item.pct.toFixed(1)}%</text>
-            </g>
-          `;
-        }).join('');
-        chartEl.innerHTML = `<svg viewBox="0 0 430 284" width="100%" role="img" aria-label="Class 8 Semester 2 percentage comparison">${barRows}</svg>`;
-      }
+      const sorted = [...REPORT_CARDS].sort((a, b) => b.pct - a.pct);
+      const rowHeight = 25;
+      const svgHeight = sorted.length * rowHeight + 24;
+      const bars = sorted.map((item, i) => {
+        const y = 16 + i * rowHeight;
+        const barW = Math.round((item.pct / 100) * 235);
+        const isSelected = item.roll === st.roll;
+        const fill = isSelected ? 'var(--primary)' : 'var(--data-context)';
+        const textFill = isSelected ? 'var(--on-surface)' : 'var(--on-surface-variant)';
+        const shortName = item.name.split(' ').slice(0, 2).join(' ');
+        return `
+          <text x="4" y="${y + 12}" fill="${textFill}" font-family="Geist Mono, monospace" font-size="10">${shortName}</text>
+          <rect x="135" y="${y}" width="${barW}" height="15" rx="3" fill="${fill}" />
+          <text x="${142 + barW}" y="${y + 12}" fill="${textFill}" font-family="Geist Mono, monospace" font-size="10">${item.pct.toFixed(1)}%</text>
+        `;
+      }).join('');
+
+      chartEl.innerHTML = `
+        <svg viewBox="0 0 430 ${svgHeight}" role="img" aria-label="Semester 2 percentage ranking bar chart for Class VIII">
+          ${bars}
+        </svg>
+      `;
     }
 
     function renderAttendanceTable() {
       const filterEl = document.getElementById('att-filter');
-      const tbody = document.getElementById('att-tbody');
-      if (!filterEl || !tbody) return;
+      const tbodyEl = document.getElementById('att-tbody');
+      if (!filterEl || !tbodyEl) return;
 
       const mode = filterEl.value;
-      const list = STUDENTS_DATA.filter(function (s) {
-        if (mode === 'PERFECT') return s.sem2AttPct === 100;
-        if (mode === 'UNDER100') return s.sem2AttPct < 100;
+      const rows = ATTENDANCE_DATA.filter((r) => {
+        if (mode === 'PERFECT') return r.sem2Pct === 100;
+        if (mode === 'UNDER100') return r.sem2Pct < 100;
         return true;
-      }).sort(function (a, b) {
-        return a.name.localeCompare(b.name);
       });
 
-      tbody.innerHTML = list.map(function (s) {
-        const chipClass = s.sem2AttPct === 100 ? 'status-chip' : 'status-chip is-amber';
-        return `<tr>
-          <td>${s.name}</td>
-          <td class="mono-val">${s.id}</td>
-          <td><span class="status-chip">Active</span></td>
-          <td class="num">${s.decDays} / 8 (100.0%)</td>
-          <td class="num">${s.sem2Days} / 113</td>
-          <td class="num"><span class="${chipClass}">${s.sem2AttPct.toFixed(2)}%</span></td>
-        </tr>`;
+      tbodyEl.innerHTML = rows.map((r) => {
+        const chipClass = r.sem2Pct === 100 ? 'status-chip' : 'status-chip is-amber';
+        return `
+          <tr>
+            <td>${r.name}</td>
+            <td class="mono-val">${r.id}</td>
+            <td><span class="status-chip is-cyan">${r.status}</span></td>
+            <td class="num">${r.feb}</td>
+            <td class="num">${r.sem2Days} / 113</td>
+            <td class="num"><span class="${chipClass}">${r.sem2Pct.toFixed(2)}%</span></td>
+          </tr>
+        `;
       }).join('');
     }
 
-    function copyContact(value, label) {
-      const fb = document.getElementById('copy-feedback');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(value).then(function () {
-          if (fb) fb.textContent = `Copied ${label}: ${value}`;
-        }).catch(function () {
-          if (fb) fb.textContent = `${label}: ${value}`;
-        });
-      } else if (fb) {
-        fb.textContent = `${label}: ${value}`;
+    // =========================================================================
+    // 7. Ways to Connect Inline Channel Feedback
+    // =========================================================================
+    function announceConnect(channel) {
+      const statusEl = document.getElementById('connect-channel-status');
+      if (!statusEl) return;
+      if (channel === 'email') {
+        statusEl.textContent = `Mail Me: jubair.karnine007@gmail.com`;
+      } else if (channel === 'phone') {
+        statusEl.textContent = `Dorp a text: +880-1947505709 `;
+      } else if (channel === 'whatsapp') {
+        statusEl.textContent = `WhatsApp Me: +880-1947505709 `;
+      } else if (channel === 'linkedin') {
+        statusEl.textContent = `Connect me LinkedIn:linkedin.com/in/jubair-karnine`;
       }
     }
 
-    /*
-      GOOGLE APPS SCRIPT CONNECTION
-      1. Deploy your Apps Script as a Web App (Execute as: Me; access: Anyone).
-      2. Paste the deployed /exec URL below.
-      3. The Apps Script should accept: name, institution, email, engagement, scope, website.
-      4. The Apps Script server should write to Google Sheets and send the email.
-    */
-    
-const inquiryForm = document.getElementById("inquiryForm");
-const formMessage = document.getElementById("formMessage");
-
-const scriptURL = "https://script.google.com/macros/s/AKfycbxm89Vw724JsQkbwaX1FiFe98QbOj0gfxJeaqmfRffyBmkEmunAbBnnlM_SSFv9IvNkMA/exec";
-
-inquiryForm.addEventListener("submit", async function (event) {
-  event.preventDefault();
-
-  const submitButton = inquiryForm.querySelector(
-    'button[type="submit"]'
-  );
-
-  submitButton.disabled = true;
-  submitButton.textContent = "Submitting...";
-
-  formMessage.textContent = "Sending your inquiry...";
-
-  try {
-    const formData = new FormData(inquiryForm);
-    const data = new URLSearchParams();
-
-    formData.forEach((value, key) => {
-      data.append(key, value);
-    });
-
-    await fetch(scriptURL, {
-      method: "POST",
-      mode: "no-cors",
-      body: data
-    });
-
-    formMessage.textContent =
-      "Your inquiry request has been sent. Thank you!";
-
-    inquiryForm.reset();
-
-  } catch (error) {
-    formMessage.textContent =
-      "Unable to send your inquiry. Please try again.";
-
-    console.error(error);
-
-  } finally {
-    submitButton.disabled = false;
-    submitButton.textContent = "Submit Inquiry";
-  }
-});
-
-    /*const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxm89Vw724JsQkbwaX1FiFe98QbOj0gfxJeaqmfRffyBmkEmunAbBnnlM_SSFv9IvNkMA/exec';
-
-    function getInquiryValues() {
-      return {
-        name: document.getElementById('inq-name').value.trim(),
-        institution: document.getElementById('inq-institution').value.trim(),
-        email: document.getElementById('inq-email').value.trim(),
-        engagement: document.getElementById('inq-topic').value,
-        scope: document.getElementById('inq-message').value.trim(),
-        website: document.getElementById('inq-website').value.trim()
-      };
-    }
-
-    function buildInquiryBrief(data) {
-      return [
-        'PROJECT INQUIRY', '',
-        'TO: Jubair Jull Karnine (jubair.karnine007@gmail.com)',
-        'FROM: ' + data.name,
-        'INSTITUTION: ' + (data.institution || 'Not provided'),
-        'EMAIL: ' + data.email,
-        'ENGAGEMENT: ' + data.engagement, '',
-        'PROJECT SCOPE:', data.scope
-      ].join('\n');
-    }
-
-    function showInquiryPreview(brief) {
-      const preview = document.getElementById('inq-preview');
-      preview.style.display = 'block';
-      preview.textContent = brief;
-    }
-
-    async function copyInquiryBrief() {
-      const form = document.getElementById('projectInquiryForm');
-      if (!form.reportValidity()) return;
-      const brief = buildInquiryBrief(getInquiryValues());
-      showInquiryPreview(brief);
-      const feedback = document.getElementById('inq-feedback');
-      try {
-        await navigator.clipboard.writeText(brief);
-        feedback.style.color = 'var(--tertiary)';
-        feedback.textContent = 'Inquiry brief copied. You can paste it into an email or message.';
-      } catch (error) {
-        feedback.style.color = 'var(--on-surface-variant)';
-        feedback.textContent = 'Your inquiry brief is shown below. Select and copy it manually.';
-      }
-    }
-
-    async function submitProjectInquiry(event) {
-      event.preventDefault();
-      const form = document.getElementById('projectInquiryForm');
-      const button = document.getElementById('inq-submit');
-      const feedback = document.getElementById('inq-feedback');
-      const data = getInquiryValues();
-
-      if (!form.reportValidity()) return;
-      if (data.website) {
-        feedback.textContent = 'Thank you.';
+    // =========================================================================
+    // 8. Scroll Reveal & Initialisation
+    // =========================================================================
+    function initReveal() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach((el) => el.classList.add('is-visible'));
         return;
       }
-
-      if (!GOOGLE_SCRIPT_URL.startsWith('https://script.google.com/macros/s/')) {
-        feedback.style.color = 'var(--error)';
-        feedback.textContent = 'The inquiry form is not connected yet. Add your Google Apps Script Web App URL in the HTML configuration.';
-        return;
-      }
-
-      button.disabled = true;
-      button.textContent = 'Submitting...';
-      feedback.style.color = 'var(--on-surface-variant)';
-      feedback.textContent = 'Sending your inquiry...';
-
-      const formData = new URLSearchParams();
-      Object.entries(data).forEach(([key, value]) => formData.append(key, value));
-
-      try {
-        /*
-          no-cors dispatches the request, but the browser cannot read the Apps
-          Script response. This confirms request dispatch only, not verified
-          spreadsheet storage or email delivery.
-        */
-        await fetch(GOOGLE_SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          body: formData
+      const io = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
         });
-
-        showInquiryPreview(buildInquiryBrief(data));
-        feedback.style.color = 'var(--tertiary)';
-        feedback.textContent = 'Your inquiry request was sent from this page. The browser cannot verify Google Sheets storage or email delivery.';
-        form.reset();
-      } catch (error) {
-        console.error('Inquiry submission error:', error);
-        feedback.style.color = 'var(--error)';
-        feedback.textContent = 'The inquiry could not be sent. Please try again or email jubair.karnine007@gmail.com directly.';
-      } finally {
-        button.disabled = false;
-        button.innerHTML = '<i data-lucide="send" width="16" height="16" aria-hidden="true"></i> Submit Project Inquiry';
-        if (window.lucide && typeof window.lucide.createIcons === 'function') {
-          window.lucide.createIcons();
-        }
-      }
+      }, { threshold: 0.1 });
+      els.forEach((el) => io.observe(el));
     }
-*/
-    /* ============================================================
-       INITIALIZATION
-       ============================================================ */
-    document.addEventListener('DOMContentLoaded', function () {
-      if (window.lucide && typeof window.lucide.createIcons === 'function') {
-        window.lucide.createIcons();
-      }
 
-      setLaserState('armed');
+    document.addEventListener('DOMContentLoaded', () => {
+      setLmsLayer('continuity');
       setWebApp('classroom');
+      setLaserState('armed');
       selectTimeline(0);
       renderSyllabusView();
-
-      const rcSelect = document.getElementById('rc-student-select');
-      if (rcSelect) {
-        rcSelect.innerHTML = STUDENTS_DATA.map(function (s, idx) {
-          return `<option value="${idx}">#${s.rank} — ${s.name} (${s.pct.toFixed(2)}%)</option>`;
-        }).join('');
-      }
+      populateReportDropdown();
       renderReportCard();
       renderAttendanceTable();
-
-      const inquiryForm = document.getElementById('projectInquiryForm');
-      if (inquiryForm) inquiryForm.addEventListener('submit', submitProjectInquiry);
-      const copyInquiryButton = document.getElementById('inq-copy');
-      if (copyInquiryButton) copyInquiryButton.addEventListener('click', copyInquiryBrief);
-
-      const revealEls = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
-        const obs = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              obs.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.1 });
-        revealEls.forEach(function (el) { obs.observe(el); });
-      } else {
-        revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+      initReveal();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
       }
     });
   </script>
