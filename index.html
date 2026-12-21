@@ -6,7 +6,7 @@
   <meta name="artifact-type" content="narrative">
   <meta name="design-style" content="aurora">
   <title>Jubair Jull Karnine — Educational Technology Leader &amp; ICT/IGCSE Coordinator</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"> 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
@@ -947,36 +947,11 @@
       transform: translateY(-2px);
     }
 
-  .connect-card-head {
+    .connect-card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: var(--space-sm);
-    }
-
-    .contact-links-grid { 
-      display: grid; 
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
-      gap: 1rem;
-      margin-top: 1.5rem; 
-    } 
-    .connect-card {
-      display: flex; 
-      align-items: center;
-      justify-content: center;
-      padding: 1.25rem 1.5rem; 
-      background-color: var(--surface-container-low); 
-      border: 1px solid var(--outline-variant);
-      border-radius: 4px; 
-      text-decoration: none; 
-      color: var(--on-surface);
-      font-weight: 600; 
-      text-align: center; 
-      transition: all 0.2s ease-in-out; 
-    }
-    .connect-card:hover { 
-      background-color: var(--surface-container); 
-      border-color: var(--outline);
     }
 
     .connect-icon-wrap {
@@ -1760,62 +1735,7 @@
         </div>
       </div>
     </section>
-<!-- Contact Section: Ways to Connect (No Inquiry Forms, No Copy Buttons) -->
-<!--     <section>
-      <div>
-        <div>
-          <div> 
-            <span>Ways to Connect</span>
-            <span>Direct Channels</span>
-          </div> 
-          <span>Dhaka, Bangladesh</span> 
-        </div>
-        <h2>Get in Touch</h2>
-      </div> 
-      <div>  <a href="mailto:jubair.karnine007@gmail.com">
-        <span>Mail Me</span> 
-      </a> 
-        <a href="about:invalid#zClosurez"> 
-          <span>Text Me</span>
-        </a>
-        <a href="[suspicious link removed]" rel="noopener noreferrer"> 
-          <span>WhatsApp Me</span> 
-        </a>
-        <a href="https://www.linkedin.com/in/jubair-karnine" rel="noopener noreferrer">
-          <span>Follow Me or Drop a Text</span>
-        </a>
-      </div>
-    </section>-->
- <!-- <section>
-      <div> 
-        <div> 
-          <div> 
-            <span>Ways to Connect</span> 
-            <span>Direct Channels</span>
-          </div> 
-          <span>Dhaka, Bangladesh</span> 
-        </div> 
-        <h2>Get in Touch</h2> 
-      </div> 
-      <div>  
-        <a href="mailto:jubair.karnine007@gmail.com"> 
-          <span>Mail Me</span>
-        </a> 
-        <a href="about:invalid#zClosurez"> 
-          <span>Text Me</span> 
-        </a> 
-        <a href="[suspicious link removed]" rel="noopener noreferrer"> 
-          <span>WhatsApp Me</span>
-        </a> 
-        <a href="https://www.linkedin.com/in/jubair-karnine" rel="noopener noreferrer">  
-          <span>Follow Me or Drop a Text</span> 
-        </a> 
-      </div>
-    </section> -->
 
-
-
-    
     <!-- Contact Section: Ways to Connect (No Inquiry Forms, No Copy Buttons) -->
     <section class="section-block" id="ways-to-connect">
       <div class="section-header">
@@ -1828,54 +1748,48 @@
 
       <div class="connect-panel">
         <div class="connect-grid">
-          <a class="connect-card" href="mailto:jubair.karnine007@gmail.com"  onclick="announceConnect('email')">
+          <a class="connect-card" >
             <div class="connect-card-head">
               <span class="data-label">Email</span>
-                <i data-lucide="mail" width="20" height="20"></i>
-              </span>
+              
             </div>
             <span class="connect-cta-label">Mail Me</span>
             <span class="connect-handle">jubair.karnine007@gmail.com</span>
           </a>
 
-          <a class="connect-card" href="sms:+8801947505709"  onclick="announceConnect('phone')">
+          <a class="connect-card" >
             <div class="connect-card-head">
               <span class="data-label">Phone</span>
             
-                <i data-lucide="smartphone" width="20" height="20"></i>
-              </span>
             </div>
-            <span class="connect-cta-label">Message Me</span>
+            <span class="connect-cta-label">Text Me</span>
             <span class="connect-handle">+880-1947505709</span>
           </a>
 
-          <a class="connect-card" href="#connect-channel-status" onclick="announceConnect('whatsapp'); return false;">
+          <a class="connect-card" >
             <div class="connect-card-head">
               <span class="data-label">WhatsApp</span>
-     
-                <i data-lucide="message-circle" width="20" height="20"></i>
-              </span>
+             
             </div>
             <span class="connect-cta-label">WhatsApp Me</span>
             <span class="connect-handle">+880-1947505709</span>
           </a>
 
-          <a class="connect-card" href="#connect-channel-status" onclick="announceConnect('linkedin'); return false;">
+          
+<a class="connect-card" href="https://www.linkedin.com/in/jubair-karnine" onclick="announceConnect('linkedin')">
             <div class="connect-card-head">
               <span class="data-label">LinkedIn</span>
-           
-                <i data-lucide="linkedin" width="20" height="20"></i>
-              </span>
+            
             </div>
-            <span class="connect-cta-label">Connect Me</span>
+            <span class="connect-cta-label">Follow Me or Drop a Text</span>
             <span class="connect-handle">Jubair Jull Karnine</span>
           </a>
         </div>
 
         <div class="connect-status-bar">
           <div id="connect-channel-status" class="status-chip is-cyan" aria-live="polite">
-            Based in Dhaka, Bangladesh · Available via Email, SMS, WhatsApp, and LinkedIn
-          </div>
+            Tell Me What You Have In Mind!  
+       </div>
           <span class="data-label">Dhaka, Bangladesh</span>
         </div>
       </div>
@@ -1884,9 +1798,9 @@
     <!-- Footer -->
     <footer class="site-footer">
       <div class="footer-brand">
-        <span class="footer-prompt">Tell me what you have in mind.</span>
-        <div class="footer-meta">
+                <div class="footer-meta">
           <span>Jubair Jull Karnine</span>
+	
           <span aria-hidden="true">·</span>
           <span>Educational Technology Leader</span>
         </div>
@@ -2791,14 +2705,13 @@
       const statusEl = document.getElementById('connect-channel-status');
       if (!statusEl) return;
       if (channel === 'email') {
-        statusEl.textContent = `E-mail Me`;
+        statusEl.textContent = `Mail Me: jubair.karnine007@gmail.com`;
       } else if (channel === 'phone') {
-        statusEl.textContent = `Dorp a Text`;
+        statusEl.textContent = `Text Me: +8801947505709 (Dhaka, Bangladesh)`;
       } else if (channel === 'whatsapp') {
-        statusEl.textContent = `WhatsApp Me`;
+        statusEl.textContent = `WhatsApp Me on +8801947505709 for IGCSE, EdTech, or IT enquiries`;
       } else if (channel === 'linkedin') {
-        statusEl.textContent = `Connect me LinkedIn`; 
-        //:linkedin.com/in/jubair-karnine`;
+        statusEl.textContent = `Follow Me or Drop a Text on LinkedIn: Jubair Jull Karnine`;
       }
     }
 
