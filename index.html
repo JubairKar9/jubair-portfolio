@@ -949,6 +949,35 @@
       min-height: 1.4em;
     }
 
+    /* Project inquiry form */
+    .inquiry-form { display: grid; gap: var(--space-lg); }
+    .inquiry-form .field-group { min-width: 0; }
+    .inquiry-form .field-input:focus,
+    .inquiry-form .field-select:focus,
+    .inquiry-form .field-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--cyan-tint);
+    }
+    .inquiry-intro { max-width: 62ch; }
+    .inquiry-note { font-size: 0.85rem; color: var(--on-surface-variant); }
+    .inquiry-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); }
+    .inquiry-preview {
+      display: none;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .honeypot-field {
+      position: absolute !important;
+      left: -10000px !important;
+      width: 1px !important;
+      height: 1px !important;
+      overflow: hidden !important;
+    }
+
     /* Footer */
     .site-footer {
       border-top: var(--hairline);
@@ -1066,7 +1095,7 @@
           <a class="nav-link" href="#skills">Interactive Skills</a>
           <a class="nav-link" href="#timeline">Career Timeline</a>
           <a class="nav-link" href="#edtech-systems">EdTech Systems</a>
-          <a class="nav-link" href="#contact">Contact</a>
+          <a class="nav-link" href="#start-project">Start a Project</a>
         </div>
       </nav>
 
@@ -1101,6 +1130,10 @@
             <a class="btn btn-secondary" href="#edtech-systems">
               <i data-lucide="table-2" width="18" height="18" aria-hidden="true"></i>
               Inspect Live EdTech Systems
+            </a>
+            <a class="btn btn-primary" href="#start-project">
+              <i data-lucide="send" width="18" height="18" aria-hidden="true"></i>
+              Start a Project With Me
             </a>
           </div>
         </div>
@@ -1706,85 +1739,112 @@
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section class="section-block" id="contact">
+    <!-- Contact & Start a Project -->
+    <section class="section-block" id="start-project">
       <div class="section-header">
         <span class="data-label">Contact &amp; Collaboration</span>
-        <h2>Connect for IGCSE Coordination, EdTech Architecture, or Web Engineering</h2>
-        <p>
-          Available for academic leadership consultations, Pearson Edexcel / Cambridge curriculum consulting, institutional IT modernization, and custom educational web systems.
+        <h2>Start a Project With Me</h2>
+        <p class="inquiry-intro">
+          Have a school, academic, EdTech, or IT project in mind? Share a few details below.
+          I will review your requirements and get back to you by email.
         </p>
       </div>
 
       <div class="contact-grid">
         <div class="panel" style="display: grid; gap: var(--space-md);">
-          <h3>Direct Credentials &amp; Bio Summary</h3>
+          <span class="data-label">Ways to connect</span>
+          <h3>Let's discuss your requirements.</h3>
           <p>
-            Jubair Jull Karnine serves as ICT &amp; IGCSE Coordinator at Kids Tutorial in Dhaka, bringing over 9 years of combined experience across school IT leadership, British Council exam compliance, classroom pedagogy, and PHP/MySQL/Python engineering.
+            I welcome enquiries about IGCSE coordination, ICT curriculum planning,
+            educational technology, school data systems, assessment workflows, and IT operations.
           </p>
-
           <div class="contact-item">
-            <div>
-              <span class="data-label">Email</span>
-              <div class="contact-value">jubair.karnine007@gmail.com</div>
-            </div>
-            <button type="button" class="btn btn-secondary btn-compact" onclick="copyContact('jubair.karnine007@gmail.com', 'Email')">Copy</button>
+            <div><span class="data-label">Email</span><div class="contact-value">jubair.karnine007@gmail.com</div></div>
+            <button type="button" class="btn btn-secondary btn-compact"
+              onclick="copyContact('jubair.karnine007@gmail.com', 'Email')">Copy</button>
           </div>
-
           <div class="contact-item">
-            <div>
-              <span class="data-label">Phone</span>
-              <div class="contact-value">+8801947505709</div>
-            </div>
-            <button type="button" class="btn btn-secondary btn-compact" onclick="copyContact('+8801947505709', 'Phone')">Copy</button>
+            <div><span class="data-label">Phone</span><div class="contact-value">+8801947505709</div></div>
+            <button type="button" class="btn btn-secondary btn-compact"
+              onclick="copyContact('+8801947505709', 'Phone')">Copy</button>
           </div>
-
           <div class="contact-item">
-            <div>
-              <span class="data-label">LinkedIn</span>
-              <div class="contact-value">Jubair Jull Karnine</div>
-            </div>
-            <button type="button" class="btn btn-secondary btn-compact" onclick="copyContact('Jubair Jull Karnine', 'LinkedIn name')">Copy</button>
+            <div><span class="data-label">Location</span><div class="contact-value">Dhaka, Bangladesh</div></div>
           </div>
-
-          <div class="contact-item">
-            <div>
-              <span class="data-label">Languages &amp; Location</span>
-              <div class="contact-value">English (Professional) · Bengali (Native) · Dhaka, Bangladesh</div>
-            </div>
+          <div class="well">
+            <span class="data-label">What happens next?</span>
+            <p style="margin-top: var(--space-xs);">
+              Your project details are sent to me. I can then review the scope,
+              discuss the timeline, and decide on suitable next steps with you.
+            </p>
           </div>
-
           <div class="inline-feedback" id="copy-feedback" aria-live="polite"></div>
         </div>
 
-        <form class="panel" style="display: grid; gap: var(--space-md);" onsubmit="handleBriefSubmit(event)">
-          <h3>Compose Inquiry Brief</h3>
+        <form class="panel inquiry-form" id="projectInquiryForm">
+          <div>
+            <span class="data-label">Project inquiry</span>
+            <h3 style="margin-top: var(--space-xs);">Tell me what you have in mind.</h3>
+            <p class="inquiry-note" style="margin-top: var(--space-xs);">Fields marked * are required.</p>
+          </div>
+
           <div class="field-group">
-            <label class="field-label" for="inq-name">Your Name or Institution</label>
-            <input class="field-input" id="inq-name" type="text" placeholder="e.g., Principal, International Secondary School">
+            <label class="field-label" for="inq-name">Your name *</label>
+            <input class="field-input" id="inq-name" name="name" type="text"
+              placeholder="Your full name" autocomplete="name" required maxlength="120">
           </div>
           <div class="field-group">
-            <label class="field-label" for="inq-topic">Engagement Focus</label>
-            <select class="field-select" id="inq-topic">
-              <option value="IGCSE/O-Level Curicullum Coordination"</option>
-              <option value="Education Technology Implementation"</option>
-              <option value="School Management & Data Systems"</option>
-              <option value="Academic Assessment & Reporting Systems"</option>
-                   <option value="IT Adminstration & Infrastructure"</option>
+            <label class="field-label" for="inq-institution">School / Institution / Organisation</label>
+            <input class="field-input" id="inq-institution" name="institution" type="text"
+              placeholder="Organisation name (optional)" autocomplete="organization" maxlength="160">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="inq-email">Email address *</label>
+            <input class="field-input" id="inq-email" name="email" type="email"
+              placeholder="name@example.com" autocomplete="email" required maxlength="180">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="inq-topic">Engagement focus *</label>
+            <select class="field-select" id="inq-topic" name="engagement" required>
+              <option value="" selected disabled>Select the service you are interested in</option>
+              <option value="IGCSE / EdTech Coordination</option>
+              <option value="ICT Curriculum &amp; Lesson Planning">ICT Curriculum &amp; Development</option>
+              <option value="Educational Technology Implementation">Educational Technology Implementation</option>
+              <option value="School Management &amp; Data Systems">School Management &amp; Data Systems</option>
+              <option value="Academic Assessment &amp; Reporting Systems">Academic Assessment &amp; Reporting Systems</option>
+              <option value="IT Administration &amp; Infrastructure">IT Administration &amp; Infrastructure</option>
+              <option value="Other Project / Consultation">Other Project / Consultation</option>
             </select>
           </div>
           <div class="field-group">
-            <label class="field-label" for="inq-message">Project or Academic Scope</label>
-            <textarea class="field-textarea" id="inq-message" placeholder="Outline your timeline, cohort size, or technical requirements…"></textarea>
+            <label class="field-label" for="inq-message">Project or academic scope *</label>
+            <textarea class="field-textarea" id="inq-message" name="scope"
+              placeholder="Describe the work you need, your goals, expected timeline, cohort size, or technical requirements..."
+              required minlength="10" maxlength="5000"></textarea>
           </div>
-          <div style="display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center;">
-            <button type="submit" class="btn btn-primary">Generate &amp; Copy Inquiry Brief</button>
-            <span class="inline-feedback" id="inq-feedback" aria-live="polite"></span>
+
+          <div class="honeypot-field" aria-hidden="true">
+            <label for="inq-website">Website</label>
+            <input id="inq-website" name="website" type="text" tabindex="-1" autocomplete="off">
           </div>
-          <div class="well" id="inq-preview" style="display: none; font-family: var(--font-label); font-size: var(--label-size); white-space: pre-wrap;"></div>
+
+          <div class="inquiry-actions">
+            <button type="submit" class="btn btn-primary" id="inq-submit">
+              <i data-lucide="send" width="16" height="16" aria-hidden="true"></i>
+              Submit Project Inquiry
+            </button>
+            <button type="button" class="btn btn-secondary" id="inq-copy">
+              <i data-lucide="copy" width="16" height="16" aria-hidden="true"></i>
+              Copy Inquiry Brief
+            </button>
+          </div>
+          <p class="inline-feedback" id="inq-feedback" role="status" aria-live="polite"></p>
+          <div class="well inquiry-preview" id="inq-preview" aria-live="polite"></div>
+          <p class="inquiry-note">Your details are used only to respond to this project enquiry.</p>
         </form>
       </div>
     </section>
+
 
     <!-- Footer -->
     <footer class="site-footer">
@@ -2619,47 +2679,113 @@
       }
     }
 
-    function handleBriefSubmit(ev) {
-      ev.preventDefault();
-      const nameEl = document.getElementById('inq-name');
-      const topicEl = document.getElementById('inq-topic');
-      const msgEl = document.getElementById('inq-message');
-      const fbEl = document.getElementById('inq-feedback');
-      const prevEl = document.getElementById('inq-preview');
+    /*
+      GOOGLE APPS SCRIPT CONNECTION
+      1. Deploy your Apps Script as a Web App (Execute as: Me; access: Anyone).
+      2. Paste the deployed /exec URL below.
+      3. The Apps Script should accept: name, institution, email, engagement, scope, website.
+      4. The Apps Script server should write to Google Sheets and send the email.
+    */
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwDKuU6728vRCKvLw7YsUEm-K6HyEFaDoBBt_94CyK1TsbQNDWvLXgVqdTK6Nth5yY7VQ/exec';
 
-      const sender = nameEl ? nameEl.value.trim() : '';
-      const topic = topicEl ? topicEl.value : '';
-      const msg = msgEl ? msgEl.value.trim() : '';
+    function getInquiryValues() {
+      return {
+        name: document.getElementById('inq-name').value.trim(),
+        institution: document.getElementById('inq-institution').value.trim(),
+        email: document.getElementById('inq-email').value.trim(),
+        engagement: document.getElementById('inq-topic').value,
+        scope: document.getElementById('inq-message').value.trim(),
+        website: document.getElementById('inq-website').value.trim()
+      };
+    }
 
-      if (!sender || msg.length < 10) {
-        if (fbEl) {
-          fbEl.style.color = 'var(--error)';
-          fbEl.textContent = `Please enter your name/institution and at least 10 characters describing your scope.`;
-        }
+    function buildInquiryBrief(data) {
+      return [
+        'PROJECT INQUIRY', '',
+        'TO: Jubair Jull Karnine (jubair.karnine007@gmail.com)',
+        'FROM: ' + data.name,
+        'INSTITUTION: ' + (data.institution || 'Not provided'),
+        'EMAIL: ' + data.email,
+        'ENGAGEMENT: ' + data.engagement, '',
+        'PROJECT SCOPE:', data.scope
+      ].join('\n');
+    }
+
+    function showInquiryPreview(brief) {
+      const preview = document.getElementById('inq-preview');
+      preview.style.display = 'block';
+      preview.textContent = brief;
+    }
+
+    async function copyInquiryBrief() {
+      const form = document.getElementById('projectInquiryForm');
+      if (!form.reportValidity()) return;
+      const brief = buildInquiryBrief(getInquiryValues());
+      showInquiryPreview(brief);
+      const feedback = document.getElementById('inq-feedback');
+      try {
+        await navigator.clipboard.writeText(brief);
+        feedback.style.color = 'var(--tertiary)';
+        feedback.textContent = 'Inquiry brief copied. You can paste it into an email or message.';
+      } catch (error) {
+        feedback.style.color = 'var(--on-surface-variant)';
+        feedback.textContent = 'Your inquiry brief is shown below. Select and copy it manually.';
+      }
+    }
+
+    async function submitProjectInquiry(event) {
+      event.preventDefault();
+      const form = document.getElementById('projectInquiryForm');
+      const button = document.getElementById('inq-submit');
+      const feedback = document.getElementById('inq-feedback');
+      const data = getInquiryValues();
+
+      if (!form.reportValidity()) return;
+      if (data.website) {
+        feedback.textContent = 'Thank you.';
         return;
       }
 
-      const formatted = `TO: Jubair Jull Karnine (jubair.karnine007@gmail.com)\nFROM: ${sender}\nFOCUS: ${topic}\nSCOPE:\n${msg}`;
-      if (prevEl) {
-        prevEl.style.display = 'block';
-        prevEl.textContent = formatted;
+      if (!GOOGLE_SCRIPT_URL.startsWith('https://script.google.com/macros/s/')) {
+        feedback.style.color = 'var(--error)';
+        feedback.textContent = 'The inquiry form is not connected yet. Add your Google Apps Script Web App URL in the HTML configuration.';
+        return;
       }
 
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(formatted).then(function () {
-          if (fbEl) {
-            fbEl.style.color = 'var(--tertiary)';
-            fbEl.textContent = `Inquiry brief formatted and copied to clipboard.`;
-          }
-        }).catch(function () {
-          if (fbEl) {
-            fbEl.style.color = 'var(--tertiary)';
-            fbEl.textContent = `Inquiry brief formatted below.`;
-          }
+      button.disabled = true;
+      button.textContent = 'Submitting...';
+      feedback.style.color = 'var(--on-surface-variant)';
+      feedback.textContent = 'Sending your inquiry...';
+
+      const formData = new URLSearchParams();
+      Object.entries(data).forEach(([key, value]) => formData.append(key, value));
+
+      try {
+        /*
+          no-cors dispatches the request, but the browser cannot read the Apps
+          Script response. This confirms request dispatch only, not verified
+          spreadsheet storage or email delivery.
+        */
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: formData
         });
-      } else if (fbEl) {
-        fbEl.style.color = 'var(--tertiary)';
-        fbEl.textContent = `Inquiry brief formatted below.`;
+
+        showInquiryPreview(buildInquiryBrief(data));
+        feedback.style.color = 'var(--tertiary)';
+        feedback.textContent = 'Your inquiry request was sent from this page. The browser cannot verify Google Sheets storage or email delivery.';
+        form.reset();
+      } catch (error) {
+        console.error('Inquiry submission error:', error);
+        feedback.style.color = 'var(--error)';
+        feedback.textContent = 'The inquiry could not be sent. Please try again or email jubair.karnine007@gmail.com directly.';
+      } finally {
+        button.disabled = false;
+        button.innerHTML = '<i data-lucide="send" width="16" height="16" aria-hidden="true"></i> Submit Project Inquiry';
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
       }
     }
 
@@ -2684,6 +2810,11 @@
       }
       renderReportCard();
       renderAttendanceTable();
+
+      const inquiryForm = document.getElementById('projectInquiryForm');
+      if (inquiryForm) inquiryForm.addEventListener('submit', submitProjectInquiry);
+      const copyInquiryButton = document.getElementById('inq-copy');
+      if (copyInquiryButton) copyInquiryButton.addEventListener('click', copyInquiryBrief);
 
       const revealEls = document.querySelectorAll('.reveal');
       if ('IntersectionObserver' in window) {
