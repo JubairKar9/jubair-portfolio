@@ -947,12 +947,12 @@
       transform: translateY(-2px);
     }
 
-    .connect-card-head {
+  /*  .connect-card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: var(--space-sm);
-    }
+    }*/
 
     /*.connect-icon-wrap {
       width: 44px;
@@ -2711,13 +2711,14 @@
       const statusEl = document.getElementById('connect-channel-status');
       if (!statusEl) return;
       if (channel === 'email') {
-        statusEl.textContent = `Mail Me: jubair.karnine007@gmail.com`;
+        statusEl.textContent = `E-mail Me`;
       } else if (channel === 'phone') {
-        statusEl.textContent = `Dorp a text: +880-1947505709 `;
+        statusEl.textContent = `Dorp a Text`;
       } else if (channel === 'whatsapp') {
-        statusEl.textContent = `WhatsApp Me: +880-1947505709 `;
+        statusEl.textContent = `WhatsApp Me`;
       } else if (channel === 'linkedin') {
-        statusEl.textContent = `Connect me LinkedIn:linkedin.com/in/jubair-karnine`;
+        statusEl.textContent = `Connect me LinkedIn`; 
+        //:linkedin.com/in/jubair-karnine`;
       }
     }
 
