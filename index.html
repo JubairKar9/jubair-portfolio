@@ -2686,7 +2686,56 @@
       3. The Apps Script should accept: name, institution, email, engagement, scope, website.
       4. The Apps Script server should write to Google Sheets and send the email.
     */
-    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwDKuU6728vRCKvLw7YsUEm-K6HyEFaDoBBt_94CyK1TsbQNDWvLXgVqdTK6Nth5yY7VQ/exec';
+    
+const inquiryForm = document.getElementById("inquiryForm");
+const formMessage = document.getElementById("formMessage");
+
+const scriptURL = "https://script.google.com/macros/s/AKfycbxm89Vw724JsQkbwaX1FiFe98QbOj0gfxJeaqmfRffyBmkEmunAbBnnlM_SSFv9IvNkMA/exec";
+
+inquiryForm.addEventListener("submit", async function (event) {
+  event.preventDefault();
+
+  const submitButton = inquiryForm.querySelector(
+    'button[type="submit"]'
+  );
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Submitting...";
+
+  formMessage.textContent = "Sending your inquiry...";
+
+  try {
+    const formData = new FormData(inquiryForm);
+    const data = new URLSearchParams();
+
+    formData.forEach((value, key) => {
+      data.append(key, value);
+    });
+
+    await fetch(scriptURL, {
+      method: "POST",
+      mode: "no-cors",
+      body: data
+    });
+
+    formMessage.textContent =
+      "Your inquiry request has been sent. Thank you!";
+
+    inquiryForm.reset();
+
+  } catch (error) {
+    formMessage.textContent =
+      "Unable to send your inquiry. Please try again.";
+
+    console.error(error);
+
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Submit Inquiry";
+  }
+});
+
+    /*const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxm89Vw724JsQkbwaX1FiFe98QbOj0gfxJeaqmfRffyBmkEmunAbBnnlM_SSFv9IvNkMA/exec';
 
     function getInquiryValues() {
       return {
@@ -2788,7 +2837,7 @@
         }
       }
     }
-
+*/
     /* ============================================================
        INITIALIZATION
        ============================================================ */
